@@ -1,0 +1,12 @@
+FIN d=3 n=9 best=21 objetivo=21 reinicios=187 it=745792 | 21:187 20:0 19:0 18:0 17:0 | mejor por semilla k: 21 21 21 21
+FIN d=3 n=10 best=25 objetivo=25 reinicios=186 it=740256 | 25:112 24:74 23:0 22:0 21:0 | mejor por semilla k: 24 25 25 25
+FIN d=4 n=9 best=28 objetivo=28 reinicios=192 it=765024 | 28:144 27:0 26:48 25:0 24:0 | mejor por semilla k: 26 28 28 28 28
+FIN d=4 n=10 best=32 objetivo=32 reinicios=258 it=1030560 | 32:207 31:51 30:0 29:0 28:0 | mejor por semilla k: 31 32 32 32 32
+FIN d=4 n=11 best=37 objetivo=37 reinicios=773 it=3086560 | 37:770 36:2 35:0 34:0 33:0 | mejor por semilla k: 37 37 37 37 37
+FIN d=5 n=11 best=45 objetivo=45 reinicios=240 it=956768 | 45:197 44:0 43:0 42:0 41:0 | mejor por semilla k: 40 45 45 45 45 45
+FIN d=5 n=12 best=50 objetivo=50 reinicios=278 it=1108256 | 50:232 49:0 48:0 47:0 46:46 | mejor por semilla k: 46 50 50 50 50 50
+FIN d=5 n=13 best=56 objetivo=56 reinicios=1653 it=6530304 | 56:1341 55:1 54:0 53:1 52:190 | mejor por semilla k: 52 56 56 56 56 56
+FIN d=6 n=13 best=66 objetivo=66 reinicios=296 it=1171072 | 66:253 65:0 64:0 63:0 62:0 | mejor por semilla k: 58 66 66 66 66 66 66
+FIN d=6 n=14 best=72 objetivo=72 reinicios=276 it=1044768 | 72:212 71:0 70:0 69:0 68:0 | mejor por semilla k: 66 72 72 72 72 72 72
+FIN d=6 n=15 best=79 objetivo=79 reinicios=2013 it=6739584 | 79:1456 78:1 77:0 76:0 75:4 | mejor por semilla k: 75 79 79 79 79 79 79
+FIN d=7 n=17 best=106 objetivo=106 reinicios=2775 it=5064768 | 106:1098 105:3 104:0 103:0 102:0 | mejor por semilla k: 94 106 106 106 106 106 106 106

@@ -1,0 +1,57 @@
+d=5 points=13 contacts=56 noncontacts=22 h=1 h*=1.0505 c=0.487832 u=0.426578 a=0.509580 | min of |p-q|^2-1 over noncontacts 0.1174
+d=6 points=15 contacts=79 noncontacts=26 h=1 h*=1.3542 c=0.429656 u=0.047338 a=0.487184 | min of |p-q|^2-1 over noncontacts 0.4768
+d=7 points=17 contacts=106 noncontacts=30 h=1 h*=1.6716 c=0.386730 u=-0.201848 a=0.418570 | min of |p-q|^2-1 over noncontacts 0.1965
+d=8 points=19 contacts=139 noncontacts=32 m=1 | min of |p-q|^2-1 over noncontacts 1.0000
+d=9 points=21 contacts=172 noncontacts=38 h=2 h*=2.3377 c=0.327019 u=0.058878 a=0.352735 | min of |p-q|^2-1 over noncontacts 0.4156
+d=10 points=23 contacts=211 noncontacts=42 h=2 h*=2.6834 c=0.305231 u=-0.155701 a=0.321538 | min of |p-q|^2-1 over noncontacts 0.2345
+d=11 points=25 contacts=254 noncontacts=46 h=3 h*=3.0359 c=0.286963 u=0.261423 a=0.290178 | min of |p-q|^2-1 over noncontacts 0.0407
+d=12 points=27 contacts=301 noncontacts=50 h=3 h*=3.3944 c=0.271385 u=0.020187 a=0.286880 | min of |p-q|^2-1 over noncontacts 0.3772
+d=13 points=29 contacts=352 noncontacts=54 h=3 h*=3.7583 c=0.257912 u=-0.160497 a=0.266271 | min of |p-q|^2-1 over noncontacts 0.1496
+d=14 points=31 contacts=407 noncontacts=58 h=4 h*=4.1270 c=0.246123 u=0.170350 a=0.252352 | min of |p-q|^2-1 over noncontacts 0.1160
+d=15 points=33 contacts=466 noncontacts=62 h=4 h*=4.5000 c=0.235702 u=-0.030744 a=0.245950 | min of |p-q|^2-1 over noncontacts 0.3043
+d=16 points=35 contacts=529 noncontacts=66 h=4 h*=4.8769 c=0.226411 u=-0.183288 a=0.229667 | min of |p-q|^2-1 over noncontacts 0.0656
+d=17 points=37 contacts=596 noncontacts=70 h=5 h*=5.2574 c=0.218065 u=0.086347 a=0.225128 | min of |p-q|^2-1 over noncontacts 0.1963
+d=18 points=39 contacts=667 noncontacts=74 h=5 h*=5.6411 c=0.210517 u=-0.082724 a=0.216921 | min of |p-q|^2-1 over noncontacts 0.1898
+d=19 points=41 contacts=742 noncontacts=78 h=6 h*=6.0279 c=0.203652 u=0.190016 a=0.204557 | min of |p-q|^2-1 over noncontacts 0.0206
+d=20 points=43 contacts=821 noncontacts=82 h=6 h*=6.4174 c=0.197374 u=0.011210 a=0.203632 | min of |p-q|^2-1 over noncontacts 0.2721
+d=21 points=45 contacts=904 noncontacts=86 h=6 h*=6.8096 c=0.191606 u=-0.131837 a=0.194669 | min of |p-q|^2-1 over noncontacts 0.0889
+d=22 points=47 contacts=991 noncontacts=90 h=7 h*=7.2042 c=0.186285 u=0.097811 a=0.190157 | min of |p-q|^2-1 over noncontacts 0.1306
+d=23 points=49 contacts=1082 noncontacts=94 h=7 h*=7.6010 c=0.181357 u=-0.055019 a=0.185838 | min of |p-q|^2-1 over noncontacts 0.1850
+d=24 points=51 contacts=1179 noncontacts=96 m=2 | min of |p-q|^2-1 over noncontacts 0.5000
+d=25 points=53 contacts=1276 noncontacts=102 h=8 h*=8.4010 c=0.172506 u=0.017677 a=0.176732 | min of |p-q|^2-1 over noncontacts 0.2249
+d=26 points=55 contacts=1379 noncontacts=106 h=8 h*=8.8038 c=0.168513 u=-0.113024 a=0.170724 | min of |p-q|^2-1 over noncontacts 0.0816
+d=27 points=57 contacts=1486 noncontacts=110 h=9 h*=9.2085 c=0.164769 u=0.085915 a=0.167505 | min of |p-q|^2-1 over noncontacts 0.1154
+d=28 points=59 contacts=1597 noncontacts=114 h=9 h*=9.6148 c=0.161250 u=-0.051629 a=0.164412 | min of |p-q|^2-1 over noncontacts 0.1595
+d=29 points=61 contacts=1712 noncontacts=118 h=10 h*=10.0228 c=0.157934 u=0.149515 a=0.158282 | min of |p-q|^2-1 over noncontacts 0.0124
+d=30 points=63 contacts=1831 noncontacts=122 h=10 h*=10.4322 c=0.154804 u=0.007135 a=0.157928 | min of |p-q|^2-1 over noncontacts 0.2133
+d=31 points=65 contacts=1954 noncontacts=126 h=10 h*=10.8431 c=0.151842 u=-0.111538 a=0.153214 | min of |p-q|^2-1 over noncontacts 0.0589
+d=32 points=67 contacts=2081 noncontacts=130 h=11 h*=11.2554 c=0.149035 u=0.063072 a=0.151344 | min of |p-q|^2-1 over noncontacts 0.1248
+d=33 points=69 contacts=2212 noncontacts=134 h=11 h*=11.6690 c=0.146370 u=-0.060899 a=0.148578 | min of |p-q|^2-1 over noncontacts 0.1240
+d=34 points=71 contacts=2347 noncontacts=138 h=12 h*=12.0839 c=0.143835 u=0.116058 a=0.144726 | min of |p-q|^2-1 over noncontacts 0.0405
+d=35 points=73 contacts=2486 noncontacts=142 h=12 h*=12.5000 c=0.141421 u=-0.011985 a=0.143818 | min of |p-q|^2-1 over noncontacts 0.1864
+d=36 points=75 contacts=2629 noncontacts=146 h=12 h*=12.9172 c=0.139119 u=-0.119661 a=0.139722 | min of |p-q|^2-1 over noncontacts 0.0284
+d=37 points=77 contacts=2776 noncontacts=150 h=13 h*=13.3356 c=0.136919 u=0.035079 a=0.138975 | min of |p-q|^2-1 over noncontacts 0.1469
+d=38 points=79 contacts=2927 noncontacts=154 h=13 h*=13.7550 c=0.134815 u=-0.076943 a=0.136238 | min of |p-q|^2-1 over noncontacts 0.0839
+d=39 points=81 contacts=3082 noncontacts=158 h=14 h*=14.1754 c=0.132801 u=0.080200 a=0.134085 | min of |p-q|^2-1 over noncontacts 0.0762
+d=40 points=83 contacts=3241 noncontacts=162 h=14 h*=14.5969 c=0.130870 u=-0.035381 a=0.132661 | min of |p-q|^2-1 over noncontacts 0.1376
+d=41 points=85 contacts=3404 noncontacts=166 h=15 h*=15.0193 c=0.129017 u=0.123318 a=0.129178 | min of |p-q|^2-1 over noncontacts 0.0083
+d=42 points=87 contacts=3571 noncontacts=170 h=15 h*=15.4426 c=0.127236 u=0.004940 a=0.129014 | min of |p-q|^2-1 over noncontacts 0.1755
+d=43 points=89 contacts=3742 noncontacts=174 h=15 h*=15.8668 c=0.125524 u=-0.096545 a=0.126226 | min of |p-q|^2-1 over noncontacts 0.0420
+d=44 points=91 contacts=3917 noncontacts=178 h=16 h*=16.2918 c=0.123876 u=0.043951 a=0.125318 | min of |p-q|^2-1 over noncontacts 0.1151
+d=45 points=93 contacts=4096 noncontacts=182 h=16 h*=16.7177 c=0.122288 u=-0.060692 a=0.123487 | min of |p-q|^2-1 over noncontacts 0.0888
+d=46 points=95 contacts=4279 noncontacts=186 h=17 h*=17.1443 c=0.120756 u=0.081601 a=0.121591 | min of |p-q|^2-1 over noncontacts 0.0566
+d=47 points=97 contacts=4466 noncontacts=190 h=17 h*=17.5718 c=0.119278 u=-0.025687 a=0.120688 | min of |p-q|^2-1 over noncontacts 0.1344
+d=48 points=99 contacts=4659 noncontacts=192 m=3 | min of |p-q|^2-1 over noncontacts 0.3333
+d=49 points=101 contacts=4852 noncontacts=198 h=18 h*=18.4289 c=0.116472 u=0.008418 a=0.117844 | min of |p-q|^2-1 over noncontacts 0.1548
+d=50 points=103 contacts=5051 noncontacts=202 h=18 h*=18.8586 c=0.115137 u=-0.086563 a=0.115719 | min of |p-q|^2-1 over noncontacts 0.0412
+d=51 points=105 contacts=5254 noncontacts=206 h=19 h*=19.2889 c=0.113846 u=0.041581 a=0.114966 | min of |p-q|^2-1 over noncontacts 0.1038
+d=52 points=107 contacts=5461 noncontacts=210 h=19 h*=19.7199 c=0.112595 u=-0.055864 a=0.113539 | min of |p-q|^2-1 over noncontacts 0.0816
+d=53 points=109 contacts=5672 noncontacts=214 h=20 h*=20.1515 c=0.111382 u=0.073770 a=0.112065 | min of |p-q|^2-1 over noncontacts 0.0542
+d=54 points=111 contacts=5887 noncontacts=218 h=20 h*=20.5838 c=0.110207 u=-0.025790 a=0.111318 | min of |p-q|^2-1 over noncontacts 0.1210
+d=55 points=113 contacts=6106 noncontacts=222 h=21 h*=21.0167 c=0.109066 u=0.104958 a=0.109150 | min of |p-q|^2-1 over noncontacts 0.0059
+d=56 points=115 contacts=6329 noncontacts=226 h=21 h*=21.4502 c=0.107958 u=0.003623 a=0.109064 | min of |p-q|^2-1 over noncontacts 0.1491
+d=57 points=117 contacts=6556 noncontacts=230 h=21 h*=21.8842 c=0.106882 u=-0.085058 a=0.107278 | min of |p-q|^2-1 over noncontacts 0.0314
+d=58 points=119 contacts=6787 noncontacts=234 h=22 h*=22.3189 c=0.105836 u=0.032350 a=0.106785 | min of |p-q|^2-1 over noncontacts 0.1053
+d=59 points=121 contacts=7022 noncontacts=238 h=22 h*=22.7540 c=0.104819 u=-0.058354 a=0.105522 | min of |p-q|^2-1 over noncontacts 0.0667
+d=60 points=123 contacts=7261 noncontacts=242 h=23 h*=23.1898 c=0.103830 u=0.060365 a=0.104486 | min of |p-q|^2-1 over noncontacts 0.0624
+all d in [5,60]: contacts = 2d^2+d+1, or 2d^2+d+3 if d = 4m(m+1)

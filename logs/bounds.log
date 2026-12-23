@@ -1,0 +1,13 @@
+d=10 w=0..6 max T=8 (allowed 8)  min G-(4d+3) = 1
+d=11 w=0..7 max T=9 (allowed 9)  min G-(4d+3) = 2
+d=12 w=0..8 max T=10 (allowed 10)  min G-(4d+3) = 3
+d=13 w=0..8 max T=11 (allowed 11)  min G-(4d+3) = 4
+d=14 w=0..9 max T=12 (allowed 12)  min G-(4d+3) = 5
+d=15 w=0..10 max T=12 (allowed 13)  min G-(4d+3) = 7
+d=16 w=0..10 max T=13 (allowed 14)  min G-(4d+3) = 8
+d=17 w=0..11 max T=14 (allowed 15)  min G-(4d+3) = 9
+d=18 w=0..12 max T=15 (allowed 16)  min G-(4d+3) = 10
+d=19 w=0..12 max T=16 (allowed 17)  min G-(4d+3) = 11
+d=20 w=0..13 max T=16 (allowed 18)  min G-(4d+3) = 12
+d=21 w=0..14 max T=17 (allowed 19)  min G-(4d+3) = 13
+10 <= d <= 21: no failures.  22 <= d <= 400: no failures, and T <= 0.8d+0.2w+0.5 throughout.

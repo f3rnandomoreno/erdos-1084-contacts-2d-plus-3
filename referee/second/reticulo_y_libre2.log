@@ -1,0 +1,18 @@
+D raices=12 d=3 n=9 mejor=21 formula=21 recocidos=220
+A raices=12 d=3 n=6 mejor=12 formula=12 recocidos=154
+D raices=24 d=4 n=9 mejor=27 formula=28 recocidos=462
+D raices=24 d=4 n=11 mejor=36 formula=37 recocidos=855
+D raices=40 d=5 n=13 mejor=53 formula=56 recocidos=879
+E raices=72 d=6 n=15 mejor=75 formula=79 recocidos=1222
+E raices=126 d=7 n=17 mejor=101 formula=106 recocidos=1006
+E raices=240 d=8 n=17 mejor=120 formula=120 recocidos=713
+E raices=240 d=8 n=18 mejor=129 formula=129 recocidos=696
+E raices=240 d=8 n=19 mejor=139 formula=139 recocidos=1476
+E raices=240 d=8 n=20 mejor=150 formula=150 recocidos=1275
+D raices=144 d=9 n=21 mejor=156 formula=172 recocidos=522
+D raices=180 d=10 n=23 mejor=192 formula=211 recocidos=510
+D raices=264 d=12 n=27 mejor=276 formula=301 recocidos=484
+FIN d=8 n=19 best=139 objetivo=139 reinicios=2097 it=2628000 | 139:632 138:0 137:0 136:0 135:0 | mejor por semilla k: 118 139 139 139 139 139 139 139 139
+FIN d=9 n=21 best=172 objetivo=172 reinicios=11589 it=2335072 | 172:530 171:34 170:0 169:0 168:0 | mejor por semilla k: 145 172 172 172 172 172 172 172 172 172
+FIN d=10 n=23 best=211 objetivo=211 reinicios=61275 it=1764000 | 211:241 210:188 209:1 208:1 207:0 | mejor por semilla k: 175 211 211 211 211 211 211 211 211 211 211
+FIN d=11 n=25 best=254 objetivo=254 reinicios=85055 it=504000 | 254:88 253:38 252:0 251:0 250:0 | mejor por semilla k: 0 254 254 254 254 254 254 254 254 254 254 254

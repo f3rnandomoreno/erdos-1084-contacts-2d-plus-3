@@ -1,0 +1,5 @@
+rejected as expected: h replaced by h+1 (d=40) -- no certified sign change of R_u on [-c, c]
+rejected as expected: h replaced by h-1 (d=40) -- no certified sign change of R_u on [-c, c]
+rejected as expected: sign sets of y, y' overlapping, Hamming distance 2 (d=40) -- a pair is neither a certified contact nor certified to be at distance > 1
+rejected as expected: u shifted by 10^-9 (d=40) -- R_u(u) is not 0
+rejected as expected: d=4, where floor(h*)=0 -- floor of h* not certified

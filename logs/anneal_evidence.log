@@ -1,0 +1,4 @@
+E8, n=17: best found 120 contacts among 2401 candidate points; 2d^2+(j-2)d+binom(j,2) = 120 for d=8, j=1
+E8, n=18: best found 129 contacts among 2401 candidate points; 2d^2+(j-2)d+binom(j,2) = 129 for d=8, j=2
+E8, n=19: best found 139 contacts among 2401 candidate points; 2d^2+(j-2)d+binom(j,2) = 139 for d=8, j=3
+E8, n=20: best found 150 contacts among 2401 candidate points; 2d^2+(j-2)d+binom(j,2) = 150 for d=8, j=4

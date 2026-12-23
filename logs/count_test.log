@@ -1,0 +1,7 @@
+D5: 24188 pairs (P, C) tested
+D6: 35735 pairs (P, C) tested
+D7: 49666 pairs (P, C) tested
+D8: 60699 pairs (P, C) tested
+E8: 61878 pairs (P, C) tested
+all assertions of the counting lemma hold in 232166 cases; equality in 32
+control: the stronger (false) bound with i in place of i-1 is violated in 94 cases
