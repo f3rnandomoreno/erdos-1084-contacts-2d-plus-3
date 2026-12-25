@@ -172,7 +172,7 @@ theorem distanceNullspaceSum_finrank_ker (v : α → E)
       rw [map_smul]
       change (t / distanceNullspaceSum v z) * distanceNullspaceSum v z = t
       exact div_mul_cancel₀ _ hz
-    rw [LinearMap.range_eq_top.mpr hsurj, Submodule.finrank_top, Module.finrank_self] at hrank
+    rw [LinearMap.range_eq_top.mpr hsurj, finrank_top, Module.finrank_self] at hrank
     omega
   · omega
 
@@ -199,7 +199,8 @@ theorem affineRelation_finrank_le_distanceNullspace_add_one (v : α → E) :
     intro x y heq
     apply Subtype.ext
     apply Subtype.ext
-    exact congrArg Subtype.val heq
+    change x.1.1 = y.1.1
+    exact congrArg (fun z : distanceNullspace v => (z : α → ℝ)) heq
   have hk := Submodule.finrank_le (LinearMap.range incl)
   rw [LinearMap.finrank_range_of_inj hinj] at hk
   have hr := Submodule.finrank_le (LinearMap.range scalar)
@@ -220,7 +221,9 @@ lemma distanceNullspaceSum_sigma_extend (v : (i : κ) → ι i → E)
     distanceNullspaceSum (Sigma.uncurry v)
       ((distanceNullspace_sigma_equiv v hcross).symm (Pi.single i z)) =
         distanceNullspaceSum (v i) z := by
-  change (∑ p : Sigma ι, ((Pi.single i z) p.1 : ι p.1 → ℝ) p.2) = ∑ p, (z : ι i → ℝ) p
+  change (∑ p : Sigma ι,
+    ((Pi.single i z : ∀ j, distanceNullspace (v j)) p.1 : ι p.1 → ℝ) p.2) =
+      ∑ p, (z : ι i → ℝ) p
   rw [Fintype.sum_sigma, Finset.sum_eq_single i]
   · rw [Pi.single_eq_same]
   · intro j _ hji
