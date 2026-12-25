@@ -4,7 +4,7 @@ This branch prepares Theorem 1 of the existing manuscript (23 Dec 2026) for even
 
 ## Initial milestone
 
-The verified baseline is `lean-formalization` at `3d6e23468c2abdd2a9d641acac4a363c77829b98`. CI and the strict audit of 39 declarations passed at that commit, including the two-block proof of Lemma 2(a). [CI run 51805557368](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51805557368)
+The first milestone was `lean-formalization` at `3d6e23468c2abdd2a9d641acac4a363c77829b98`. CI and the strict audit of 39 declarations passed at that commit, including the two-block proof of Lemma 2(a). [CI run 51805557368](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51805557368)
 
 - `Erdos1084/Arithmetic.lean`: proposed kernel-checked replacement of the only finite certificate used in the paper, and the large-d edge-count arithmetic. These arithmetic results passed CI at commit `328cb91e64dd07761b2ec4575d89c780f6b672c8` ([run](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51794166591)), with only standard axioms, and depend on the geometric reduction proved separately in the manuscript. No mathematical claim is marked as verified before CI succeeds.
 - `Erdos1084/Recurrence.lean`: direct potential proof of the general removal-count bound. All three declarations passed CI at `f95dd16b00ea2aa832a43fd701da37af0f5cdea9` ([run](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51794686719)), with only standard axioms.
@@ -50,7 +50,8 @@ The verified baseline is `lean-formalization` at `3d6e23468c2abdd2a9d641acac4a36
 
 ## Counting edges
 
-- `Erdos1084/CountingEdges.lean` introduces the four-family graph counting inequality and a bound on finite equidistant configurations, written by Sol High. The eight public declarations are added to the 96-entry audit, pending CI. The graph theorem still needs to be instantiated for the actual sphere partition and connected component hypotheses of Lemma 6(v).
+- `Erdos1084/CountingEdges.lean` proves the four-family graph counting inequality and the unit-equidistant cardinality bound. The verified CI baseline is `lean-formalization` at `5de566b8387a9807ed4e495b6c716504b0e1666d`, where the strict audit of 96 declarations passed with standard axioms only. [CI run 51833771438](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51833771438)
+- `Erdos1084/CountingSphereEdges.lean` instantiates the four-family bound for Lemma 6(v). Supercriticality gives an off-sphere vertex, and counting (i) places it in the supercritical component. The proof uses ambient connectedness for the edges to the subcritical sphere components, counting (iii) for the edges to the critical components, and unit separation for the independent-set bound. The two new declarations bring the audit to 98 entries. All 98 passed locally with standard axioms only. CI for this change is pending. The Lean changes are by GPT-6.2 Sol High.
 
 ## Attribution and scope
 

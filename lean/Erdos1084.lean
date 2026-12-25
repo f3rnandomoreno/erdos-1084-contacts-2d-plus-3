@@ -33,3 +33,5 @@ public import Erdos1084.CountingGeometry
 public import Erdos1084.CountingComponents
 
 public import Erdos1084.CountingEdges
+
+public import Erdos1084.CountingSphereEdges

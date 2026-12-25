@@ -111,3 +111,6 @@ import Erdos1084
 #print axioms Erdos1084.card_le_componentCrossEdges
 #print axioms Erdos1084.four_family_edge_count
 #print axioms Erdos1084.unit_equidistant_card_le
+
+#print axioms Erdos1084.exists_off_sphere_of_supercritical_component
+#print axioms Erdos1084.critical_sphere_edge_count
