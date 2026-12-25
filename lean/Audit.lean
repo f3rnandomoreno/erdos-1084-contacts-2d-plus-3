@@ -11,3 +11,8 @@ import Erdos1084
 #print axioms Erdos1084.distanceKernel_row
 #print axioms Erdos1084.distanceKernel_quadratic
 #print axioms Erdos1084.distanceKernel_nonneg
+
+#print axioms Erdos1084.weighted_distance
+#print axioms Erdos1084.critical_center
+#print axioms Erdos1084.critical_outside
+#print axioms Erdos1084.critical_contact_iff

@@ -6,9 +6,14 @@ This branch prepares Theorem 1 of the existing manuscript (23 Dec 2026) for even
 
 - `Erdos1084/Arithmetic.lean`: proposed kernel-checked replacement of the only finite certificate used in the paper, and the large-d edge-count arithmetic. These arithmetic results passed CI at commit `328cb91e64dd07761b2ec4575d89c780f6b672c8` ([run](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51794166591)), with only standard axioms, and depend on the geometric reduction proved separately in the manuscript. No mathematical claim is marked as verified before CI succeeds.
 - `Erdos1084/Recurrence.lean`: direct potential proof of the general removal-count bound. All three declarations passed CI at `f95dd16b00ea2aa832a43fd701da37af0f5cdea9` ([run](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51794686719)), with only standard axioms.
-- `Erdos1084/Gram.lean`: proposed squared-distance identity and positivity on the sum-zero hyperplane (equation (form) of the manuscript), pending CI.
+- `Erdos1084/Gram.lean`: squared-distance identity and positivity on the sum-zero hyperplane (equation (form) of the manuscript). Four declarations passed CI at `29d3ab5eeafcca5040e8cf01d580713cea01aa0b` ([run](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51795804216)), using only the three standard axioms.
+- `Erdos1084/Center.lean`: proposed weighted variance, critical center and contact-equivalence lemmas, pending CI.
 - `Erdos1084/Statements.lean`: defines the precise three desired proof obligations, without placeholder theorem proofs. The separation condition is explicit; before submission establish correspondence with the exact current Formal Conjectures definition.
 - `Audit.lean`: prints axioms of each proved declaration.
+
+## Attribution and scope
+
+The matrix, spectral classification, center and successive-removal ideas are credited in the manuscript to [backlands420](https://github.com/backlands420/erdos-1084-near-cross-polytope). The new contributions are the lower-bound construction for 2d+3, stronger counting Lemma 6(v), and central-block nesting (Lemma 9). Formalizing the predecessor lemmas is necessary groundwork, not a new independent discovery. The exact d=15 construction (33 points, 466 contacts, 62 noncontacts) is a later regression checkpoint, not a general proof.
 
 ## Roadmap
 
