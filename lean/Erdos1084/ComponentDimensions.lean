@@ -34,13 +34,13 @@ noncomputable def affineRelation_reindex_equiv [Fintype β] (v : α → E) (e : 
         intro x
         apply Subtype.ext
         funext p
-        change (x : α → ℝ) (e.symm (e p)) = x p
+        change (x : α → ℝ) (e.symm (e p)) = (x : α → ℝ) p
         rw [Equiv.symm_apply_apply]
       right_inv := by
         intro x
         apply Subtype.ext
         funext p
-        change (x : β → ℝ) (e (e.symm p)) = x p
+        change (x : β → ℝ) (e (e.symm p)) = (x : β → ℝ) p
         rw [Equiv.apply_symm_apply]
       map_add' := by
         intro x y
