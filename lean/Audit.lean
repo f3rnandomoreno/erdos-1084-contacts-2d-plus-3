@@ -56,3 +56,19 @@ import Erdos1084
 #print axioms Erdos1084.distanceNullspace_finrank_of_subcritical
 #print axioms Erdos1084.distanceNullspace_finrank_of_critical
 #print axioms Erdos1084.noncontactMatrix_maximal_eigen_nullity
+
+#print axioms Erdos1084.UnitCrossDistances
+#print axioms Erdos1084.distanceKernel_sigma_row
+#print axioms Erdos1084.mem_distanceNullspace_sigma_iff
+#print axioms Erdos1084.distanceNullspace_sigma_equiv
+#print axioms Erdos1084.distanceNullspace_sigma_finrank
+#print axioms Erdos1084.distanceBilinear_sigma_self
+#print axioms Erdos1084.distanceNullspaceSum
+#print axioms Erdos1084.mem_affineRelation_iff_sumZero_of_nonneg
+#print axioms Erdos1084.affineRelation_equiv_sumZero_of_nonneg
+#print axioms Erdos1084.distanceNullspaceSum_finrank_ker
+#print axioms Erdos1084.affineRelation_finrank_le_distanceNullspace_add_one
+#print axioms Erdos1084.distanceNullspaceSum_sigma_extend
+#print axioms Erdos1084.distanceNullspace_sigma_finrank_of_no_super
+#print axioms Erdos1084.affineRelation_sigma_finrank_of_no_super
+#print axioms Erdos1084.affineRelation_sigma_finrank_le_of_super
