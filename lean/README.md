@@ -51,7 +51,20 @@ The first milestone was `lean-formalization` at `3d6e23468c2abdd2a9d641acac4a363
 ## Counting edges
 
 - `Erdos1084/CountingEdges.lean` proves the four-family graph counting inequality and the unit-equidistant cardinality bound. The verified CI baseline is `lean-formalization` at `5de566b8387a9807ed4e495b6c716504b0e1666d`, where the strict audit of 96 declarations passed with standard axioms only. [CI run 51833771438](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51833771438)
-- `Erdos1084/CountingSphereEdges.lean` instantiates the four-family bound for Lemma 6(v). Supercriticality gives an off-sphere vertex, and counting (i) places it in the supercritical component. The proof uses ambient connectedness for the edges to the subcritical sphere components, counting (iii) for the edges to the critical components, and unit separation for the independent-set bound. The two new declarations bring the audit to 98 entries. All 98 passed locally with standard axioms only. CI for this change is pending. The Lean changes are by GPT-6.2 Sol High.
+- `Erdos1084/CountingSphereEdges.lean` instantiates the four-family bound for Lemma 6(v). Supercriticality gives an off-sphere vertex, and counting (i) places it in the supercritical component. The proof uses ambient connectedness for the edges to the subcritical sphere components, counting (iii) for the edges to the critical components, and unit separation for the independent-set bound. The Lean changes for that stage are by GPT-6.2 Sol High. At `1a1e2e4`, CI audited 98 declarations with standard axioms only. [CI run 51836188210](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51836188210)
+
+## Lemma `w` and the Rankin inequality
+
+`Erdos1084/Rankin.lean` formalizes the finite sums and arithmetic at the end of Lemma `w` (`paper.tex`, lines 264–282).
+
+| Declaration | Scope |
+| --- | --- |
+| `rankin_polynomial_bounds` | Bounds the sum of `(γ − ε)(γ + 1)` over all ordered pairs between `M²(1/D − ε)` and `2M(1 − ε)`. It uses the two moment bounds, diagonal entries equal to one, and off-diagonal entries in `[-1, ε]`. |
+| `rankin_clear_denominators` | At `ε = 1/(w+1)`, uses positive `M` and `D` to obtain `M(w+1−D) ≤ 2Dw`. |
+| `three_mul_w_le_two_mul_d_of_rankin_inequality` | Substitutes `M = 2D+w+1`, factors the inequality as in the paper, and uses integrality to obtain `3w ≤ 2d`. The dimension hypothesis is `D + w = d + 1` with `1 ≤ D`. |
+| `three_mul_w_le_two_mul_d_of_gram_moments` | Combines the steps for a finite array with the stated cardinality, entry bounds, and moments. The same proof covers `w+1 ≤ D` and `w = 0`. |
+
+The geometric bridge remains open. It includes constructing the normalized vectors using the circumcenter and radius of `W`, proving the dimension and entry bounds, and deriving the moment bounds for their actual Gram matrix. The new module and its four declarations passed a targeted local check with standard axioms only. `Audit.lean` now lists 102 declarations for external CI.
 
 ## Attribution and scope
 

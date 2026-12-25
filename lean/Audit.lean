@@ -114,3 +114,8 @@ import Erdos1084
 
 #print axioms Erdos1084.exists_off_sphere_of_supercritical_component
 #print axioms Erdos1084.critical_sphere_edge_count
+
+#print axioms Erdos1084.rankin_polynomial_bounds
+#print axioms Erdos1084.rankin_clear_denominators
+#print axioms Erdos1084.three_mul_w_le_two_mul_d_of_rankin_inequality
+#print axioms Erdos1084.three_mul_w_le_two_mul_d_of_gram_moments
