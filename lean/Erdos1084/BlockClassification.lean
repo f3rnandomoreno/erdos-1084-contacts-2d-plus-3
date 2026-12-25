@@ -14,30 +14,36 @@ open scoped Finset
 variable {ι κ E : Type*} [Fintype ι] [Fintype κ]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
+/-- Separation makes the noncontact matrix entrywise nonnegative. -/
+lemma noncontactMatrix_nonneg_of_separated (v : ι → E)
+    (hsep : ∀ p q, p ≠ q → 1 ≤ ‖v p - v q‖) : ∀ p q, 0 ≤ noncontactMatrix v p q := by
+  classical
+  intro p q
+  by_cases hpq : p = q
+  · simp [noncontactMatrix, hpq]
+  · have hdist := hsep p q hpq
+    have hsq : (1 : ℝ) ≤ ‖v p - v q‖ ^ 2 := by
+      simpa only [one_mul, pow_two] using
+        mul_le_mul hdist hdist zero_le_one (norm_nonneg (v p - v q))
+    simpa only [noncontactMatrix, if_neg hpq] using sub_nonneg.mpr hsq
+
 /-- A connected separated block has a positive eigenvector attaining the global Rayleigh bound. -/
 theorem noncontactMatrix_maximal_eigen_rayleigh [Nonempty ι] (v : ι → E)
     (hsep : ∀ p q, p ≠ q → 1 ≤ ‖v p - v q‖) (hcon : PositiveConnected (noncontactMatrix v)) :
     ∃ (lam : ℝ) (y : ι → ℝ), (∀ p, 0 < y p) ∧ RowEigen (noncontactMatrix v) y lam ∧
       ∀ x : ι → ℝ, matrixQuadratic (noncontactMatrix v) x ≤ lam * (∑ p, x p ^ 2) := by
   classical
-  apply positive_maximal_eigen_rayleigh (noncontactMatrix v) _ _ hcon
-  · change (noncontactMatrix v).conjTranspose = noncontactMatrix v
-    ext p q
-    change star (noncontactMatrix v q p) = noncontactMatrix v p q
-    rw [star_trivial]
-    by_cases hpq : p = q
-    · subst q
-      rfl
-    · simp only [noncontactMatrix, if_neg hpq, if_neg (Ne.symm hpq)]
-      rw [norm_sub_rev (v q) (v p)]
-  · intro p q
-    by_cases hpq : p = q
-    · simp [noncontactMatrix, hpq]
-    · have hdist := hsep p q hpq
-      have hsq : (1 : ℝ) ≤ ‖v p - v q‖ ^ 2 := by
-        simpa only [one_mul, pow_two] using
-          mul_le_mul hdist hdist zero_le_one (norm_nonneg (v p - v q))
-      simpa only [noncontactMatrix, if_neg hpq] using sub_nonneg.mpr hsq
+  apply positive_maximal_eigen_rayleigh (noncontactMatrix v) _
+    (noncontactMatrix_nonneg_of_separated v hsep) hcon
+  change (noncontactMatrix v).conjTranspose = noncontactMatrix v
+  ext p q
+  change star (noncontactMatrix v q p) = noncontactMatrix v p q
+  rw [star_trivial]
+  by_cases hpq : p = q
+  · subst q
+    rfl
+  · simp only [noncontactMatrix, if_neg hpq, if_neg (Ne.symm hpq)]
+    rw [norm_sub_rev (v q) (v p)]
 
 lemma distanceKernel_row_eq_sub_noncontact (v : ι → E) (x : ι → ℝ) (p : ι) :
     (∑ q, distanceKernel v p q * x q) = x p - ∑ q, noncontactMatrix v p q * x q := by
