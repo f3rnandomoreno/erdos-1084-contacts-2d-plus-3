@@ -23,7 +23,8 @@ def noncontactGraph (v : α → E) : SimpleGraph α where
     constructor
     intro p hp
     change 1 < ‖v p - v p‖ at hp
-    simpa using hp
+    rw [sub_self, norm_zero] at hp
+    exact (not_lt_of_ge (by norm_num : (0 : ℝ) ≤ 1)) hp
 
 /-- The components of the noncontact graph satisfy the block hypotheses of Lemma 2. -/
 theorem noncontactGraph_component_blocks (v : α → E)
@@ -41,27 +42,30 @@ theorem noncontactGraph_component_blocks (v : α → E)
     have hpq : (p : α) ≠ q := by
       intro heq
       exact hij (hp.symm.trans ((congrArg (noncontactGraph v).connectedComponentMk heq).trans hq))
-    apply le_antisymm _ (hsep p q hpq)
-    apply le_of_not_gt
-    intro hadj
-    change (noncontactGraph v).Adj (p : α) (q : α) at hadj
-    have hsame := SimpleGraph.ConnectedComponent.connectedComponentMk_eq_of_adj
-      (G := noncontactGraph v) (v := (p : α)) (w := (q : α)) hadj
-    exact hij (hp.symm.trans (hsame.trans hq))
+    have hnot : ¬ (noncontactGraph v).Adj (p : α) (q : α) := by
+      intro hadj
+      have hsame := SimpleGraph.ConnectedComponent.connectedComponentMk_eq_of_adj
+        (G := noncontactGraph v) (v := (p : α)) (w := (q : α)) hadj
+      exact hij (hp.symm.trans (hsame.trans hq))
+    have hnot' : ¬ 1 < ‖v p - v q‖ := hnot
+    exact le_antisymm (le_of_not_gt hnot') (hsep p q hpq)
   · intro c p q hpq
     exact hsep p q (fun h => hpq (Subtype.ext h))
   · intro c p q
     have hreach := c.connected_toSimpleGraph.preconnected p q
-    refine Relation.ReflTransGen.mono ?_ ((c.toSimpleGraph.reachable_iff_reflTransGen p q).mp hreach)
-    intro a b hab
-    change 1 < ‖v a - v b‖ at hab
-    have habne : a ≠ b := by
-      intro heq
-      subst b
-      simpa using hab
-    change 0 < noncontactMatrix (fun x : c => v x) a b
-    simp only [noncontactMatrix, if_neg habne]
-    nlinarith [sq_nonneg (‖v a - v b‖ - 1)]
+    have hrel : c.toSimpleGraph.Adj ≤ (fun a b => 0 < noncontactMatrix (fun x : c => v x) a b) := by
+      intro a b hab
+      change 1 < ‖v a - v b‖ at hab
+      have habne : a ≠ b := by
+        intro heq
+        subst b
+        rw [sub_self, norm_zero] at hab
+        exact (not_lt_of_ge (by norm_num : (0 : ℝ) ≤ 1)) hab
+      change 0 < noncontactMatrix (fun x : c => v x) a b
+      simp only [noncontactMatrix, if_neg habne]
+      nlinarith [sq_nonneg (‖v a - v b‖ - 1)]
+    exact Relation.ReflTransGen.mono hrel p q
+      ((c.toSimpleGraph.reachable_iff_reflTransGen p q).mp hreach)
 
 /-- At `2d + 3` points, a connected component of the noncontact graph has a
 maximal eigenvalue strictly greater than one. -/
