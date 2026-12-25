@@ -74,7 +74,19 @@ The verified CI baseline is `lean-formalization` at `ac55a9bb30baf07506702fae645
 | `gram_second_moment_lower_bound` | For `M` unit vectors in real dimension `D ≥ 1`, expands the sum of squared Gram entries in an orthonormal basis. The coordinate product sums have trace `M`, so Cauchy–Schwarz on their diagonal gives the lower bound `M²/D`. |
 | `three_mul_w_le_two_mul_d_of_unit_vectors` | Applies Rankin to unit vectors with `D + w = d + 1`, `M = 2D + w + 1`, and `γᵢⱼ ≤ 1/(w+1)` for `i ≠ j`. The moments, diagonal entries, and lower entry bound follow from the real inner product. |
 
-All three declarations passed a targeted local Lean 4.36.0 check with standard axioms only. `Audit.lean` now lists 105 declarations for external CI. The geometric construction from the supercritical component remains open in Lean, including the circumcenter and radius estimates, the dimension of the containing subspace, and the off-diagonal upper bound for the normalized vectors.
+The verified CI baseline is `lean-formalization` at `41f568dc650dfeb83b6c4e4971d6f13e0509cd34`, where the audit of 105 declarations passed with standard axioms only. [CI run 51840871806](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51840871806)
+
+`Erdos1084/WGeometry.lean` supplies the radius estimates and normalization when the sphere data are given.
+
+| Declaration | Scope |
+| --- | --- |
+| `sum_pairwise_norm_sub_sq` | Expresses the ordered sum of squared distances as twice the family size times the sum of squared norms minus twice the squared norm of the vector sum. |
+| `sq_radius_lower_bound_of_unit_separated` | Uses the identity and the lower bound of one on squared distances off the diagonal to prove `(w − 1)/(2w) ≤ r²` for `w ≥ 1` points on a common sphere. |
+| `normalize_unit_separated_sphere` | For unit-separated vectors of common norm `ρ > 0` with `2wρ² ≤ w + 1`, scaling by `ρ⁻¹` gives unit vectors with off-diagonal inner products at most `1/(w+1)`. |
+| `lemma_w_normalized_vectors` | Derives the bound on `ρ²` from the first family's radius and `ρ² = 1 − r²`, then applies the normalization result to the second family. |
+| `three_mul_w_le_two_mul_d_of_sphere_families` | Applies `GramMoments` to `s − o` in a supplied subspace of dimension `D ≥ 1`. The hypotheses include `D + w = d + 1` and `|S| = 2D + w + 1`. |
+
+Lean 4.36.0 checked the new module locally against the existing Mathlib artifacts. The targeted audit of its five declarations found only `propext`, `Classical.choice`, and `Quot.sound`. `Audit.lean` lists 110 declarations for external CI. To finish Lemma `w`, Lean still needs to construct the circumcenter from the affinely independent complement of the supercritical component and derive the common-radius relation, the positive radius, and the containing subspace with its dimension.
 
 ## Attribution and scope
 

@@ -123,3 +123,9 @@ import Erdos1084
 #print axioms Erdos1084.gram_first_moment_nonneg
 #print axioms Erdos1084.gram_second_moment_lower_bound
 #print axioms Erdos1084.three_mul_w_le_two_mul_d_of_unit_vectors
+
+#print axioms Erdos1084.sum_pairwise_norm_sub_sq
+#print axioms Erdos1084.sq_radius_lower_bound_of_unit_separated
+#print axioms Erdos1084.normalize_unit_separated_sphere
+#print axioms Erdos1084.lemma_w_normalized_vectors
+#print axioms Erdos1084.three_mul_w_le_two_mul_d_of_sphere_families
