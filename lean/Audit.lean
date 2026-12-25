@@ -102,3 +102,12 @@ import Erdos1084
 #print axioms Erdos1084.noncontact_exists_critical_component_of_embedding
 #print axioms Erdos1084.noncontact_restricted_critical_component_packing
 #print axioms Erdos1084.critical_sphere_component_counts
+
+#print axioms Erdos1084.internalEdges
+#print axioms Erdos1084.card_le_internalEdges_add_of_independent_bound
+#print axioms Erdos1084.induced_component_adj_compl
+#print axioms Erdos1084.card_le_internalEdges_add_components
+#print axioms Erdos1084.componentCrossEdges
+#print axioms Erdos1084.card_le_componentCrossEdges
+#print axioms Erdos1084.four_family_edge_count
+#print axioms Erdos1084.unit_equidistant_card_le
