@@ -19,8 +19,26 @@ jobs:
           lint: false
           use-mathlib-cache: true
           use-github-cache: false
-      - name: Audit arithmetic proofs
+      - name: Audit all proof dependencies
         working-directory: lean
+        shell: bash
         run: |
+          set -euo pipefail
           lake env lean Audit.lean | tee audit.out
-          if grep -Eq 'sorryAx|Lean\.ofReduceBool|admit' audit.out; then exit 1; fi
+          python3 - <<'PYTHON'
+          import pathlib, re
+          expected = set(re.findall(r'^#print axioms (\S+)$', pathlib.Path('Audit.lean').read_text(), re.M))
+          audit = pathlib.Path('audit.out').read_text()
+          actual = {}
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for name, axioms in re.findall(r"^'([^']+)' depends on axioms: \[([^\]]*)\]$", audit, re.M):
+              actual[name] = {a.strip() for a in axioms.split(',') if a.strip()}
+          for name in re.findall(r"^'([^']+)' does not depend on any axioms$", audit, re.M):
+              actual[name] = set()
+          if not expected or set(actual) != expected:
+              raise SystemExit(f'Audit incomplete: missing={expected-set(actual)} extra={set(actual)-expected}')
+          bad = {name: axioms-allowed for name, axioms in actual.items() if axioms-allowed}
+          if bad:
+              raise SystemExit(f'Forbidden axioms: {bad}')
+          print(f'Checked all {len(expected)} declarations: standard axioms only.')
+          PYTHON

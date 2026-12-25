@@ -92,6 +92,7 @@ theorem nonnegative_maximal_eigen [Nonempty ι] (M : Matrix ι ι ℝ)
     exact abs_nonneg (x p)
   · intro p
     have hp := congrArg (fun w : E => w p) hvec
-    simpa [Matrix.toLpLin_apply, Matrix.mulVec, dotProduct, WithLp.ofLp_smul, Pi.smul_apply, smul_eq_mul] using hp
+    change (∑ q, M p q * y q) = lam * y p at hp
+    exact hp
 
 end Erdos1084
