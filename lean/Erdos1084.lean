@@ -15,3 +15,5 @@ public import Erdos1084.Affine
 public import Erdos1084.Perron
 
 public import Erdos1084.PerronExistence
+
+public import Erdos1084.BlockClassification
