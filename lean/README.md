@@ -5,9 +5,10 @@ This branch prepares Theorem 1 of the existing manuscript (23 Dec 2026) for even
 ## Initial milestone
 
 - `Erdos1084/Arithmetic.lean`: proposed kernel-checked replacement of the only finite certificate used in the paper, and the large-d edge-count arithmetic. These arithmetic results passed CI at commit `328cb91e64dd07761b2ec4575d89c780f6b672c8` ([run](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51794166591)), with only standard axioms, and depend on the geometric reduction proved separately in the manuscript. No mathematical claim is marked as verified before CI succeeds.
-- `Erdos1084/Recurrence.lean`: proposed direct potential proof of the general removal-count bound, pending CI.
+- `Erdos1084/Recurrence.lean`: direct potential proof of the general removal-count bound. All three declarations passed CI at `f95dd16b00ea2aa832a43fd701da37af0f5cdea9` ([run](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51794686719)), with only standard axioms.
+- `Erdos1084/Gram.lean`: proposed squared-distance identity and positivity on the sum-zero hyperplane (equation (form) of the manuscript), pending CI.
 - `Erdos1084/Statements.lean`: defines the precise three desired proof obligations, without placeholder theorem proofs. The separation condition is explicit; before submission establish correspondence with the exact current Formal Conjectures definition.
-- `Audit.lean`: prints axioms of the three arithmetic declarations.
+- `Audit.lean`: prints axioms of each proved declaration.
 
 ## Roadmap
 

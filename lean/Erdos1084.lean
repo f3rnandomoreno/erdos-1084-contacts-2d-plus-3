@@ -3,3 +3,5 @@ module
 public import Erdos1084.Arithmetic
 public import Erdos1084.Statements
 public import Erdos1084.Recurrence
+
+public import Erdos1084.Gram

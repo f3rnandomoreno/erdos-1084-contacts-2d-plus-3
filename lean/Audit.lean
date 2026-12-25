@@ -6,3 +6,8 @@ import Erdos1084
 #print axioms Erdos1084.steps_potential
 #print axioms Erdos1084.T_general
 #print axioms Erdos1084.T_large
+
+#print axioms Erdos1084.distanceKernel_eq
+#print axioms Erdos1084.distanceKernel_row
+#print axioms Erdos1084.distanceKernel_quadratic
+#print axioms Erdos1084.distanceKernel_nonneg
