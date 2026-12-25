@@ -1,0 +1,26 @@
+name: Lean formalization checks
+on:
+  push:
+    branches: [lean-formalization]
+    paths: ['lean/**', '.github/workflows/lean-formalization.yml']
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@7a11232ed62ab94aa303df7ff411305f4e40e544
+        with:
+          lake-package-directory: lean
+          build: true
+          test: false
+          lint: false
+          use-mathlib-cache: true
+          use-github-cache: false
+      - name: Audit arithmetic proofs
+        working-directory: lean
+        run: |
+          lake env lean Audit.lean | tee audit.out
+          if grep -Eq 'sorryAx|Lean\.ofReduceBool|admit' audit.out; then exit 1; fi

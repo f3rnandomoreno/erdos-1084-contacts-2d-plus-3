@@ -1,0 +1,20 @@
+# Erdős 1084 formalization — work in progress, not a certified solution
+
+This branch prepares Theorem 1 of the existing manuscript (23 Dec 2026) for eventual independent Lean verification. It is not a Palomar submission yet. The general Erdős problem stays open. The original paper is externally reviewed by Erdős Problem a Day: https://erdosproblemaday.com/submission/y6g8x8. The original proof is not yet a full Lean proof.
+
+## Initial milestone
+
+- `Erdos1084/Arithmetic.lean`: proposed kernel-checked replacement of the only finite certificate used in the paper, and the large-d edge-count arithmetic. These results are **pending CI**, and depend on the geometric reduction proved separately in the manuscript. No mathematical claim is marked as verified before CI succeeds.
+- `Erdos1084/Statements.lean`: defines the precise three desired proof obligations, without placeholder theorem proofs. The separation condition is explicit; before submission establish correspondence with the exact current Formal Conjectures definition.
+- `Audit.lean`: prints axioms of the three arithmetic declarations.
+
+## Roadmap
+
+1. Compile and independently audit the recurrence and integer inequalities, include negative controls.
+2. Prove the general recurrence removal bound (Lemma 10) from the phasewise decreases; prove that the formal recursion agrees with the graph deletion process.
+3. Formalize the squared-distance Gram identity and the rank/nullity argument, component decomposition and critical/super classification. Identify/derive the needed Perron–Frobenius lemmas in Mathlib, including support and positive vector.
+4. Formalize the center lemma and the noncontact edge-count lemma, including its extra integer correction, then the bound on w, central block, nesting and deletion process. Assemble the structural theorem using the certified arithmetic.
+5. Formalize cross-polytope contact classification, exceptional dimensions and constructive lower bounds (sign vectors and intermediate value theorem); close equality and structural statements without assumptions beyond the paper. Check correspondence with Formal Conjectures.
+6. Require no unfinished proofs or new axioms; independent Comparator and Palomar preflight on an immutable snapshot. Obtain author confirmation of exact submission, and separate confirmation of permanent registration after editorial review. Only then add solved variants upstream.
+
+The first progress is AI-assisted; authorship and source/license of the existing paper are preserved. Disclose exact provenance and review status for each new snapshot. We do not represent the previous review as validation of untested new Lean code.
