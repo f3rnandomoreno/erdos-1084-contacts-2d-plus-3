@@ -64,7 +64,17 @@ The first milestone was `lean-formalization` at `3d6e23468c2abdd2a9d641acac4a363
 | `three_mul_w_le_two_mul_d_of_rankin_inequality` | Substitutes `M = 2D+w+1`, factors the inequality as in the paper, and uses integrality to obtain `3w ≤ 2d`. The dimension hypothesis is `D + w = d + 1` with `1 ≤ D`. |
 | `three_mul_w_le_two_mul_d_of_gram_moments` | Combines the steps for a finite array with the stated cardinality, entry bounds, and moments. The same proof covers `w+1 ≤ D` and `w = 0`. |
 
-The geometric bridge remains open. It includes constructing the normalized vectors using the circumcenter and radius of `W`, proving the dimension and entry bounds, and deriving the moment bounds for their actual Gram matrix. The new module and its four declarations passed a targeted local check with standard axioms only. `Audit.lean` now lists 102 declarations for external CI.
+The verified CI baseline is `lean-formalization` at `ac55a9bb30baf07506702fae645fd69724369c62`, where 102 declarations passed the audit with standard axioms only. [CI run 51838523055](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51838523055)
+
+`Erdos1084/GramMoments.lean` supplies the moment bounds for the actual real Gram entries `γᵢⱼ = ⟪vᵢ, vⱼ⟫`, with sums over all ordered pairs, including the diagonal.
+
+| Declaration | Scope |
+| --- | --- |
+| `gram_first_moment_nonneg` | Identifies the sum of the entries with the squared norm of the vector sum. The family is finite and the real inner-product space can have any dimension. |
+| `gram_second_moment_lower_bound` | For `M` unit vectors in real dimension `D ≥ 1`, expands the sum of squared Gram entries in an orthonormal basis. The coordinate product sums have trace `M`, so Cauchy–Schwarz on their diagonal gives the lower bound `M²/D`. |
+| `three_mul_w_le_two_mul_d_of_unit_vectors` | Applies Rankin to unit vectors with `D + w = d + 1`, `M = 2D + w + 1`, and `γᵢⱼ ≤ 1/(w+1)` for `i ≠ j`. The moments, diagonal entries, and lower entry bound follow from the real inner product. |
+
+All three declarations passed a targeted local Lean 4.36.0 check with standard axioms only. `Audit.lean` now lists 105 declarations for external CI. The geometric construction from the supercritical component remains open in Lean, including the circumcenter and radius estimates, the dimension of the containing subspace, and the off-diagonal upper bound for the normalized vectors.
 
 ## Attribution and scope
 

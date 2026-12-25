@@ -119,3 +119,7 @@ import Erdos1084
 #print axioms Erdos1084.rankin_clear_denominators
 #print axioms Erdos1084.three_mul_w_le_two_mul_d_of_rankin_inequality
 #print axioms Erdos1084.three_mul_w_le_two_mul_d_of_gram_moments
+
+#print axioms Erdos1084.gram_first_moment_nonneg
+#print axioms Erdos1084.gram_second_moment_lower_bound
+#print axioms Erdos1084.three_mul_w_le_two_mul_d_of_unit_vectors

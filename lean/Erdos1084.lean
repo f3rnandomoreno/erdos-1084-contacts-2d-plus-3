@@ -37,3 +37,4 @@ public import Erdos1084.CountingEdges
 public import Erdos1084.CountingSphereEdges
 
 public import Erdos1084.Rankin
+public import Erdos1084.GramMoments
