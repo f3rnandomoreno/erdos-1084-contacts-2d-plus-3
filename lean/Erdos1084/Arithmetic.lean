@@ -42,7 +42,7 @@ lemma finite_edges_table :
     ∀ d : Fin 12, ∀ w : Fin 15, ∀ i : Fin 24,
       3 * w.val ≤ 2 * (10 + d.val) → 3 + w.val ≤ i.val →
       i.val ≤ T (10 + d.val) w.val + 1 → (w.val ≠ 0 ∨ i.val ≠ 3) →
-      (4 : ℤ) * (10 + d.val) + 3 ≤ G (10 + d.val) w.val i.val := by
+      (4 : ℤ) * ((10 + d.val : ℕ) : ℤ) + 3 ≤ G ((10 + d.val : ℕ) : ℤ) w.val i.val := by
   decide
 
 /-- The finite removal bound for every integer dimension in [10,21]. -/
