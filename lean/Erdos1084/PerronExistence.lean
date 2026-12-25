@@ -41,6 +41,7 @@ lemma matrix_rayleigh_form (M : Matrix ι ι ℝ) (hM : M.IsHermitian) (x : Eucl
   unfold dotProduct Matrix.mulVec
   apply Finset.sum_congr rfl
   intro p _
+  change x p * (∑ q, M p q * x q) = ∑ q, M p q * (x p * x q)
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro q _
@@ -72,7 +73,7 @@ theorem nonnegative_maximal_eigen [Nonempty ι] (M : Matrix ι ι ℝ)
   have habs : T.val.reApplyInnerSelf x ≤ T.val.reApplyInnerSelf y := by
     change (Matrix.isSymmetric_toEuclideanLin_iff.mpr hs).toSelfAdjoint.val.reApplyInnerSelf x ≤
       (Matrix.isSymmetric_toEuclideanLin_iff.mpr hs).toSelfAdjoint.val.reApplyInnerSelf y
-    rw [matrix_rayleigh_form, matrix_rayleigh_form]
+    rw [matrix_rayleigh_form M hs x, matrix_rayleigh_form M hs y]
     simpa [y] using matrixQuadratic_abs M (fun p => x p) hM
   have hm' : IsMaxOn T.val.reApplyInnerSelf (sphere (0 : E) ‖y‖) y := by
     rw [hynorm]
@@ -91,6 +92,6 @@ theorem nonnegative_maximal_eigen [Nonempty ι] (M : Matrix ι ι ℝ)
     exact abs_nonneg (x p)
   · intro p
     have hp := congrArg (fun w : E => w p) hvec
-    simpa [Matrix.toLpLin_apply, Matrix.mulVec, dotProduct] using hp
+    simpa [Matrix.toLpLin_apply, Matrix.mulVec, dotProduct, WithLp.ofLp_smul, Pi.smul_apply, smul_eq_mul] using hp
 
 end Erdos1084
