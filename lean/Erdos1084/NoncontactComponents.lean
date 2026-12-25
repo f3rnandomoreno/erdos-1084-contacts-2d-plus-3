@@ -16,9 +16,11 @@ variable {α E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 def noncontactGraph (v : α → E) : SimpleGraph α where
   Adj p q := 1 < ‖v p - v q‖
   symm := by
+    constructor
     intro p q hpq
     simpa only [norm_sub_rev (v q) (v p)] using hpq
   loopless := by
+    constructor
     intro p hp
     change 1 < ‖v p - v p‖ at hp
     simpa using hp
@@ -42,6 +44,7 @@ theorem noncontactGraph_component_blocks (v : α → E)
     apply le_antisymm _ (hsep p q hpq)
     apply le_of_not_gt
     intro hadj
+    change (noncontactGraph v).Adj (p : α) (q : α) at hadj
     have hsame := SimpleGraph.ConnectedComponent.connectedComponentMk_eq_of_adj
       (G := noncontactGraph v) (v := (p : α)) (w := (q : α)) hadj
     exact hij (hp.symm.trans (hsame.trans hq))
@@ -49,7 +52,7 @@ theorem noncontactGraph_component_blocks (v : α → E)
     exact hsep p q (fun h => hpq (Subtype.ext h))
   · intro c p q
     have hreach := c.connected_toSimpleGraph.preconnected p q
-    apply ((c.toSimpleGraph.reachable_iff_reflTransGen p q).mp hreach).mono
+    refine Relation.ReflTransGen.mono ?_ ((c.toSimpleGraph.reachable_iff_reflTransGen p q).mp hreach)
     intro a b hab
     change 1 < ‖v a - v b‖ at hab
     have habne : a ≠ b := by
