@@ -226,7 +226,7 @@ theorem four_family_edge_count
       _ = _ := by rw [Nat.sub_add_cancel (Finset.card_pos.mpr hR)]
   have hinternal {D : Finset α} {e : Sym2 α} (he : e ∈ internalEdges G D)
       {x : α} (hx : x ∈ e) : x ∈ D :=
-    Finset.mem_sym2_iff_subset.mp (Finset.mem_inter.mp he).2 hx
+    Finset.mem_sym2_iff.mp (Finset.mem_inter.mp he).2 x hx
   have hBC (C : Finset (G.induce Z).ConnectedComponent) :
       Disjoint eB (componentCrossEdges G Z R C) := by
     apply Finset.disjoint_left.mpr
@@ -266,7 +266,20 @@ theorem four_family_edge_count
   rw [Finset.card_union_of_disjoint hd₂, Finset.card_union_of_disjoint hd₁,
     Finset.card_union_of_disjoint (hBC U)] at htotal
   change R.card + W.card ≤ eRW.card + k at hrw
-  omega
+  have hBcard : Fintype.card α - R.card - W.card = B.card := by
+    rw [Nat.sub_sub, ← hcard, Nat.add_sub_cancel]
+  have hRWedges : R.card + W.card - k ≤ eRW.card :=
+    Nat.sub_le_iff_le_add.mpr hrw
+  have hcovered : (R.card - 1) * A.card + B.card ≤ eB.card + eU.card + eA.card := by
+    calc
+      _ ≤ (R.card - 1) * A.card + (eB.card + (A.card + U.card)) :=
+        Nat.add_le_add_left hb _
+      _ = eB.card + U.card + R.card * A.card := by
+        rw [← hmul]
+        ac_rfl
+      _ ≤ _ := Nat.add_le_add (Nat.add_le_add_left hu _) ha
+  rw [hBcard]
+  exact Nat.le_trans (Nat.add_le_add hcovered hRWedges) htotal
 
 section Equidistant
 
@@ -295,7 +308,7 @@ theorem unit_equidistant_card_le (v : α → E)
     obtain ⟨p, hp⟩ := Function.ne_iff.mp hxne
     exact (ne_of_gt (sum_sq_pos_of_exists_ne_zero x ⟨p, hp⟩)) hzero
   have hdim := affineRelation_dimension v
-  rw [hker, Submodule.finrank_bot, zero_add] at hdim
+  rw [hker, finrank_bot, zero_add] at hdim
   exact hdim
 
 end Equidistant
