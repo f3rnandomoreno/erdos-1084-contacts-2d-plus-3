@@ -225,8 +225,13 @@ lemma distanceNullspaceSum_sigma_extend (v : (i : κ) → ι i → E)
     ((Pi.single i z : ∀ j, distanceNullspace (v j)) p.1 : ι p.1 → ℝ) p.2) =
       ∑ p, (z : ι i → ℝ) p
   rw [Fintype.sum_sigma, Finset.sum_eq_single i]
-  · rw [Pi.single_eq_same]
+  · change (∑ y : ι i,
+      ((Pi.single i z : ∀ k, distanceNullspace (v k)) i : ι i → ℝ) y) =
+        ∑ y : ι i, (z : ι i → ℝ) y
+    rw [Pi.single_eq_same]
   · intro j _ hji
+    change (∑ y : ι j,
+      ((Pi.single i z : ∀ k, distanceNullspace (v k)) j : ι j → ℝ) y) = 0
     rw [Pi.single_eq_of_ne hji]
     simp
   · simp
