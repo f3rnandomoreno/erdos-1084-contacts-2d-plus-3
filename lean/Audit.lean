@@ -27,3 +27,7 @@ import Erdos1084
 #print axioms Erdos1084.affineRelationMap_apply
 #print axioms Erdos1084.mem_affineRelation_iff
 #print axioms Erdos1084.affineRelation_dimension
+
+#print axioms Erdos1084.nonnegative_eigen_zero
+#print axioms Erdos1084.nonnegative_eigen_positive
+#print axioms Erdos1084.positive_eigen_simple
