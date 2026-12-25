@@ -25,3 +25,5 @@ public import Erdos1084.BlockAssembly
 public import Erdos1084.BlockConsequences
 
 public import Erdos1084.NoncontactComponents
+
+public import Erdos1084.ComponentDimensions

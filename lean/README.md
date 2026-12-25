@@ -27,8 +27,8 @@ The verified baseline is `lean-formalization` at `3d6e23468c2abdd2a9d641acac4a36
 ## Lemma 2(b) and the noncontact graph
 
 - `Erdos1084/BlockConsequences.lean` gives the critical-block size bound, both counting conclusions of Lemma 2(b), and existence of a supercritical block at `n = 2d + 3` in the sigma formulation.
-- `Erdos1084/NoncontactComponents.lean` verifies the block hypotheses on the connected components of the noncontact graph and uses the vertex equivalence with their sigma type to transport supercritical existence. Transport of the affine relation dimension identities to the original vertex indexing is pending.
-- CI for this checkout and its 69-declaration audit is pending.
+- `Erdos1084/NoncontactComponents.lean` verifies the block hypotheses on the connected components of the noncontact graph and gives supercritical existence at `n = 2d + 3`. CI and the 69-declaration audit passed at `c61a4e2` with standard axioms only. [CI run 51818447897](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51818447897)
+- `Erdos1084/ComponentDimensions.lean` uses a linear equivalence of affine relation spaces along `G.verticesEquivSigmaConnectedComponent` to state the dimension formula and upper bound of parts (b) and (c) on the original vertex type. It also gives the critical component count bound under the manuscript's hypotheses and uniqueness of the supercritical component at `n = 2d + 3`. The current checkout and its 75-declaration audit are pending CI.
 
 ## Attribution and scope
 

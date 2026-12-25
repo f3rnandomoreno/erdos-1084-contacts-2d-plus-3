@@ -80,3 +80,10 @@ import Erdos1084
 #print axioms Erdos1084.noncontactGraph
 #print axioms Erdos1084.noncontactGraph_component_blocks
 #print axioms Erdos1084.exists_supercritical_component_of_card_eq_two_mul_add_three
+
+#print axioms Erdos1084.affineRelation_reindex_equiv
+#print axioms Erdos1084.noncontactComponentMaxEigenvalue
+#print axioms Erdos1084.affineRelation_finrank_of_no_supercritical_component
+#print axioms Erdos1084.affineRelation_finrank_le_of_supercritical_component
+#print axioms Erdos1084.critical_component_count_of_no_super
+#print axioms Erdos1084.existsUnique_supercritical_component_of_card_eq_two_mul_add_three
