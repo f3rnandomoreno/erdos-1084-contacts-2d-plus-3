@@ -352,9 +352,14 @@ theorem critical_sphere_component_counts [Nonempty β] [FiniteDimensional ℝ E]
           rw [dif_neg p.property]
       right_inv := by
         intro p
-        by_cases hp : ‖v p - c‖ ^ 2 = 1 / 2 <;> simp [hp] }
+        dsimp only
+        split <;> rfl }
   have hsplit := Fintype.card_congr split
   rw [Fintype.card_sum] at hsplit
-  refine ⟨hle, ha, ?_, hcontain, ?_⟩ <;> omega
+  refine ⟨hle, ha, ?_, hcontain, ?_⟩
+  · change Fintype.card α - finrank ℝ E - Fintype.card R ≤ a
+    omega
+  · change Fintype.card α + Fintype.card W ≤ 2 * finrank ℝ E + Fintype.card R
+    omega
 
 end Erdos1084
