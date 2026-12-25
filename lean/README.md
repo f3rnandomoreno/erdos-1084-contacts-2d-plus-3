@@ -86,7 +86,19 @@ The verified CI baseline is `lean-formalization` at `41f568dc650dfeb83b6c4e4971d
 | `lemma_w_normalized_vectors` | Derives the bound on `ρ²` from the first family's radius and `ρ² = 1 − r²`, then applies the normalization result to the second family. |
 | `three_mul_w_le_two_mul_d_of_sphere_families` | Applies `GramMoments` to `s − o` in a supplied subspace of dimension `D ≥ 1`. The hypotheses include `D + w = d + 1` and `|S| = 2D + w + 1`. |
 
-Lean 4.36.0 checked the new module locally against the existing Mathlib artifacts. The targeted audit of its five declarations found only `propext`, `Classical.choice`, and `Quot.sound`. `Audit.lean` lists 110 declarations for external CI. To finish Lemma `w`, Lean still needs to construct the circumcenter from the affinely independent complement of the supercritical component and derive the common-radius relation, the positive radius, and the containing subspace with its dimension.
+The verified CI baseline is `lean-formalization` at `8285227bca125d5fd397cfb33442768f71f42740`, where the audit of 110 declarations passed with standard axioms only. [CI run 51843250299](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51843250299)
+
+`Erdos1084/WCircumcenter.lean` constructs the sphere and subspace data for the geometric part of Lemma `w` (manuscript lines 264–282).
+
+| Declaration | Scope |
+| --- | --- |
+| `unit_cross_distances_center` | For finite nonempty affinely independent `W` and a family `S` with two distinct points, unit cross-distances force every `s ∈ S` to project to the Mathlib circumcenter `o` of `W`. The vectors `s − o` lie in the orthogonal complement of the direction of `affineSpan W` and have common norm `ρ > 0`, with `ρ² = 1 − r²` for the circumradius `r`. The orthogonal complement has positive dimension. |
+| `lemma_w_affineSpan_dimensions` | Gives dimension `w − 1` for the direction and `D + w = d + 1` for the orthogonal complement, where `d` is the ambient dimension. |
+| `three_mul_w_le_two_mul_d_of_unit_cross_distances` | Applies `WGeometry` to these families in ambient dimension `d`, with internal unit separation in both families and total size `2d + 3`, to obtain `3w ≤ 2d`. |
+
+Lean 4.36.0 checked this module locally against the existing Mathlib artifacts. The targeted audit of its three declarations found only `propext`, `Classical.choice`, and `Quot.sound`. `Audit.lean` lists 113 declarations for external CI.
+
+The remaining step for Lemma `w` is to instantiate the family hypotheses with the supercritical component and its complement in the noncontact graph.
 
 ## Attribution and scope
 

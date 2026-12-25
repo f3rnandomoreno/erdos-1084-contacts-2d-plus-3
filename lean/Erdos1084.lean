@@ -39,3 +39,4 @@ public import Erdos1084.CountingSphereEdges
 public import Erdos1084.Rankin
 public import Erdos1084.GramMoments
 public import Erdos1084.WGeometry
+public import Erdos1084.WCircumcenter
