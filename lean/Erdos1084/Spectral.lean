@@ -89,11 +89,11 @@ theorem no_two_nonpositive_blocks (v : ι → E) (y z : ι → ℝ)
 
 /-- If a block vector satisfies the eigenvector equation for I−N, its quadratic
 value is the eigenvalue times the squared Euclidean length of its coordinates. -/
-theorem distanceBilinear_eigen (v : ι → E) (x : ι → ℝ) (λ : ℝ)
-    (h : ∀ p, ∑ q, distanceKernel v p q * x q = λ * x p) :
-    distanceBilinear v x x = λ * ∑ p, x p ^ 2 := by
+theorem distanceBilinear_eigen (v : ι → E) (x : ι → ℝ) (lam : ℝ)
+    (h : ∀ p, ∑ q, distanceKernel v p q * x q = lam * x p) :
+    distanceBilinear v x x = lam * ∑ p, x p ^ 2 := by
   rw [distanceBilinear_self]
-  have he : ∀ p : ι, x p * (∑ q, distanceKernel v p q * x q) = λ * x p^2 := by
+  have he : ∀ p : ι, x p * (∑ q, distanceKernel v p q * x q) = lam * x p^2 := by
     intro p
     rw [h p]
     ring
