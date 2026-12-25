@@ -20,7 +20,7 @@ noncomputable def affineRelation_reindex_equiv [Fintype β] (v : α → E) (e : 
       affineRelationMap (v ∘ e.symm) (x ∘ e.symm) = affineRelationMap v x := by
     rw [affineRelationMap_apply, affineRelationMap_apply]
     exact congrArg₂ Prod.mk (e.symm.sum_comp x) (e.symm.sum_comp fun p => x p • v p)
-  refine
+  exact
     { toFun := fun x => ⟨(x : α → ℝ) ∘ e.symm, LinearMap.mem_ker.mpr (by
         rw [hmap]
         exact LinearMap.mem_ker.mp x.property)⟩
@@ -30,26 +30,26 @@ noncomputable def affineRelation_reindex_equiv [Fintype β] (v : α → E) (e : 
           exact congrArg (x : β → ℝ) (e.apply_symm_apply p)
         rw [← hmap ((x : β → ℝ) ∘ e), hcoeff]
         exact LinearMap.mem_ker.mp x.property)⟩
-      left_inv := ?_
-      right_inv := ?_
-      map_add' := ?_
-      map_smul' := ?_ }
-  · intro x
-    apply Subtype.ext
-    funext p
-    change (x : α → ℝ) (e.symm (e p)) = x p
-    rw [Equiv.symm_apply_apply]
-  · intro x
-    apply Subtype.ext
-    funext p
-    change (x : β → ℝ) (e (e.symm p)) = x p
-    rw [Equiv.apply_symm_apply]
-  · intros
-    apply Subtype.ext
-    rfl
-  · intros
-    apply Subtype.ext
-    rfl
+      left_inv := by
+        intro x
+        apply Subtype.ext
+        funext p
+        change (x : α → ℝ) (e.symm (e p)) = x p
+        rw [Equiv.symm_apply_apply]
+      right_inv := by
+        intro x
+        apply Subtype.ext
+        funext p
+        change (x : β → ℝ) (e (e.symm p)) = x p
+        rw [Equiv.apply_symm_apply]
+      map_add' := by
+        intro x y
+        apply Subtype.ext
+        rfl
+      map_smul' := by
+        intro r x
+        apply Subtype.ext
+        rfl }
 
 /-- The maximal eigenvalue of a noncontact component, with its positive eigenvector
 and global Rayleigh bound as a certificate. -/
@@ -90,9 +90,11 @@ theorem affineRelation_finrank_of_no_supercritical_component (v : α → E)
     cases p
     rfl
   calc
-    _ = finrank ℝ (LinearMap.ker (affineRelationMap (Sigma.uncurry points))) := by
-      simpa only [hpoints] using
-        (affineRelation_reindex_equiv v G.verticesEquivSigmaConnectedComponent).finrank_eq
+    _ = finrank ℝ (LinearMap.ker (affineRelationMap (v ∘ G.verticesEquivSigmaConnectedComponent.symm))) :=
+      (affineRelation_reindex_equiv v G.verticesEquivSigmaConnectedComponent).finrank_eq
+    _ = finrank ℝ (LinearMap.ker (affineRelationMap (Sigma.uncurry points))) :=
+      congrArg (fun w : (Σ c : G.ConnectedComponent, c) → E =>
+        finrank ℝ (LinearMap.ker (affineRelationMap w))) hpoints
     _ = _ := affineRelation_sigma_finrank_of_no_super
       points hcross hblockSep hcon lam y hy he hbound hle
 
@@ -120,9 +122,11 @@ theorem affineRelation_finrank_le_of_supercritical_component (v : α → E)
     cases p
     rfl
   calc
-    _ = finrank ℝ (LinearMap.ker (affineRelationMap (Sigma.uncurry points))) := by
-      simpa only [hpoints] using
-        (affineRelation_reindex_equiv v G.verticesEquivSigmaConnectedComponent).finrank_eq
+    _ = finrank ℝ (LinearMap.ker (affineRelationMap (v ∘ G.verticesEquivSigmaConnectedComponent.symm))) :=
+      (affineRelation_reindex_equiv v G.verticesEquivSigmaConnectedComponent).finrank_eq
+    _ = finrank ℝ (LinearMap.ker (affineRelationMap (Sigma.uncurry points))) :=
+      congrArg (fun w : (Σ i : G.ConnectedComponent, i) → E =>
+        finrank ℝ (LinearMap.ker (affineRelationMap w))) hpoints
     _ ≤ _ := affineRelation_sigma_finrank_le_of_super
       points hcross hblockSep hcon c _ y hsuper hyne he
 
