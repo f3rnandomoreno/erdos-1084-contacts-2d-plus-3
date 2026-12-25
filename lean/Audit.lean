@@ -133,3 +133,6 @@ import Erdos1084
 #print axioms Erdos1084.unit_cross_distances_center
 #print axioms Erdos1084.lemma_w_affineSpan_dimensions
 #print axioms Erdos1084.three_mul_w_le_two_mul_d_of_unit_cross_distances
+
+#print axioms Erdos1084.affineIndependent_outside_supercritical_component
+#print axioms Erdos1084.three_mul_w_le_two_mul_d_of_supercritical_component

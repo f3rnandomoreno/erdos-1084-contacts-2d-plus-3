@@ -98,7 +98,16 @@ The verified CI baseline is `lean-formalization` at `8285227bca125d5fd397cfb3344
 
 Lean 4.36.0 checked this module locally against the existing Mathlib artifacts. The targeted audit of its three declarations found only `propext`, `Classical.choice`, and `Quot.sound`. `Audit.lean` lists 113 declarations for external CI.
 
-The remaining step for Lemma `w` is to instantiate the family hypotheses with the supercritical component and its complement in the noncontact graph.
+The verified CI baseline is `lean-formalization` at `b4ad01ae2c031c0dc36181e5c4a0185055eaa498`, where the audit of 113 declarations passed with standard axioms only. [CI run 51845580966](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51845580966)
+
+`Erdos1084/WComponents.lean` instantiates Lemma `w` for the noncontact graph.
+
+| Declaration | Scope |
+| --- | --- |
+| `affineIndependent_outside_supercritical_component` | Every component of the restriction to `W` has maximal eigenvalue below one by comparison with its ambient component. The affine relation dimension formula then gives affine independence of `W`. |
+| `three_mul_w_le_two_mul_d_of_supercritical_component` | For `n = 2d + 3`, proves `3w ≤ 2d` for the complement of the supercritical component. The empty complement is immediate. Otherwise the proof uses affine independence of `W`, two distinct points in `S`, and unit cross-distances to apply the circumcenter bound. |
+
+Lean 4.36.0 checked `WComponents.lean` against the existing Mathlib artifacts. Both new declarations use only `propext`, `Classical.choice`, and `Quot.sound` in the targeted audit. `Audit.lean` lists 115 declarations for external CI.
 
 ## Attribution and scope
 
