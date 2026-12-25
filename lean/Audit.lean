@@ -23,3 +23,7 @@ import Erdos1084
 #print axioms Erdos1084.distanceBilinear_cross_zero
 #print axioms Erdos1084.no_two_nonpositive_blocks
 #print axioms Erdos1084.distanceBilinear_eigen
+
+#print axioms Erdos1084.affineRelationMap_apply
+#print axioms Erdos1084.mem_affineRelation_iff
+#print axioms Erdos1084.affineRelation_dimension

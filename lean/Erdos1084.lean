@@ -9,3 +9,5 @@ public import Erdos1084.Gram
 public import Erdos1084.Center
 
 public import Erdos1084.Spectral
+
+public import Erdos1084.Affine
