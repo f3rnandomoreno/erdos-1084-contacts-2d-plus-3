@@ -15,15 +15,20 @@ The verified baseline is `lean-formalization` at `3d6e23468c2abdd2a9d641acac4a36
 - `Erdos1084/Perron.lean`: zero propagation, strict positivity, and uniqueness up to scalar of the connected nonnegative-matrix eigenvector. Three declarations passed CI at `d2b68bc2ef59fcf01097bcf97e52eeea10ab5135` ([run](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51800702176)), standard axioms only.
 - `Erdos1084/PerronExistence.lean` exports a nonzero nonnegative eigenvector and the global bound `matrixQuadratic M z ≤ lam * (∑ i, (z i)^2)` for every `z` in `nonnegative_maximal_eigen_rayleigh`. The corollary `positive_maximal_eigen_rayleigh` gives a strictly positive eigenvector with the same bound for connected blocks. Both declarations and the revised proof of `nonnegative_maximal_eigen` passed CI at `f89996bca40b0fefc5ffff8404eb6612722153bb`, then the verified baseline for the strict 31-declaration audit. [CI run 51803642815](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51803642815)
 - `Erdos1084/BlockClassification.lean` connects the global Rayleigh bound to Lemma 2(a). For two nonempty connected blocks indexed separately with unit cross distances, `subcritical_of_contact_blocks` obtains a positive maximal eigenvector of the second block with eigenvalue below one whenever the first has an eigenvalue above one. The proof extends the eigenvectors by zero to the disjoint union. `distanceBilinear_pos_of_subcritical` proves that the quadratic form of `I − N` is strictly positive on nonzero vectors when the global Rayleigh bound is below one.
-- `Erdos1084/BlockAssembly.lean`: Sol High wrote the proposed sigma-indexed component-kernel decomposition, finrank identity, affine relation dimension in the absence of a supercritical block, and bound when a supercritical block exists. All new declarations are pending strict CI. The previous 48 declarations passed at `1446f74d64e98403957cf9ac5ddc8f0ae3d5c57b` ([run](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51808062745)).
+- `Erdos1084/BlockAssembly.lean` gives the sigma-indexed component-kernel decomposition, the finrank identity, the affine relation dimension in the absence of a supercritical block, and the bound when one exists. CI and the strict audit of 63 declarations passed at `ee2d99d`.
 - `Erdos1084/Statements.lean`: defines the precise three desired proof obligations, without placeholder theorem proofs. The separation condition is explicit; before submission establish correspondence with the exact current Formal Conjectures definition.
 - `Audit.lean`: prints axioms of each proved declaration.
 
 ## Single-block nullity for Lemma 2(b) and (c)
 
 - `Erdos1084/BlockNullity.lean` defines `distanceNullspace` as the linear kernel of `I − N`. The kernel is zero with `finrank` zero when the global Rayleigh bound is below one. For a connected separated block with a positive eigenvector at eigenvalue one, the kernel is the span of that vector and has `finrank` one. `noncontactMatrix_maximal_eigen_nullity` gives both implications for the maximal eigenvalue. The critical case and the Rayleigh existence proof share `noncontactMatrix_nonneg_of_separated` in `BlockClassification.lean`.
-- `distanceKernel_mulVec_of_affineRelation` in `Erdos1084/Affine.lean` gives the constant vector in Lemma 2(c). Each coordinate equals `−∑ q, x q * ‖v q‖²`. The component decomposition and the global dimension conclusions remain future work.
-- CI and the strict axiom audit of all 48 declarations listed in `Audit.lean` are pending for this checkout.
+- `distanceKernel_mulVec_of_affineRelation` in `Erdos1084/Affine.lean` gives the constant vector in Lemma 2(c). Each coordinate equals `−∑ q, x q * ‖v q‖²`.
+
+## Lemma 2(b) and the noncontact graph
+
+- `Erdos1084/BlockConsequences.lean` gives the critical-block size bound, both counting conclusions of Lemma 2(b), and existence of a supercritical block at `n = 2d + 3` in the sigma formulation.
+- `Erdos1084/NoncontactComponents.lean` verifies the block hypotheses on the connected components of the noncontact graph and uses the vertex equivalence with their sigma type to transport supercritical existence. Transport of the affine relation dimension identities to the original vertex indexing is pending.
+- CI for this checkout and its 69-declaration audit is pending.
 
 ## Attribution and scope
 

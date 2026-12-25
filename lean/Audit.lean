@@ -72,3 +72,11 @@ import Erdos1084
 #print axioms Erdos1084.distanceNullspace_sigma_finrank_of_no_super
 #print axioms Erdos1084.affineRelation_sigma_finrank_of_no_super
 #print axioms Erdos1084.affineRelation_sigma_finrank_le_of_super
+
+#print axioms Erdos1084.critical_block_card_ge_two
+#print axioms Erdos1084.critical_block_count_of_no_super
+#print axioms Erdos1084.exists_supercritical_block_of_card_eq_two_mul_add_three
+
+#print axioms Erdos1084.noncontactGraph
+#print axioms Erdos1084.noncontactGraph_component_blocks
+#print axioms Erdos1084.exists_supercritical_component_of_card_eq_two_mul_add_three

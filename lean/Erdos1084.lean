@@ -21,3 +21,7 @@ public import Erdos1084.BlockClassification
 public import Erdos1084.BlockNullity
 
 public import Erdos1084.BlockAssembly
+
+public import Erdos1084.BlockConsequences
+
+public import Erdos1084.NoncontactComponents
