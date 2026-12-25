@@ -34,4 +34,6 @@ import Erdos1084
 
 #print axioms Erdos1084.matrixQuadratic_abs
 #print axioms Erdos1084.matrix_rayleigh_form
+#print axioms Erdos1084.nonnegative_maximal_eigen_rayleigh
 #print axioms Erdos1084.nonnegative_maximal_eigen
+#print axioms Erdos1084.positive_maximal_eigen_rayleigh

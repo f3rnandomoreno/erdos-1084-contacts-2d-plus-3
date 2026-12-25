@@ -47,10 +47,11 @@ lemma matrix_rayleigh_form (M : Matrix ι ι ℝ) (hM : M.IsHermitian) (x : Eucl
   intro q _
   ring
 
-/-- A nonnegative eigenvector exists at a maximum of the Rayleigh form. -/
-theorem nonnegative_maximal_eigen [Nonempty ι] (M : Matrix ι ι ℝ)
+/-- A nonzero nonnegative eigenvector attains the global Rayleigh bound. -/
+theorem nonnegative_maximal_eigen_rayleigh [Nonempty ι] (M : Matrix ι ι ℝ)
     (hs : M.IsHermitian) (hM : ∀ p q, 0 ≤ M p q) :
-    ∃ (lam : ℝ) (y : ι → ℝ), (∃ p, y p ≠ 0) ∧ (∀ p, 0 ≤ y p) ∧ RowEigen M y lam := by
+    ∃ (lam : ℝ) (y : ι → ℝ), (∃ p, y p ≠ 0) ∧ (∀ p, 0 ≤ y p) ∧ RowEigen M y lam ∧
+      ∀ z : ι → ℝ, matrixQuadratic M z ≤ lam * (∑ p, (z p) ^ 2) := by
   classical
   let E := EuclideanSpace ℝ ι
   let T := (Matrix.isSymmetric_toEuclideanLin_iff.mpr hs).toSelfAdjoint
@@ -65,7 +66,6 @@ theorem nonnegative_maximal_eigen [Nonempty ι] (M : Matrix ι ι ℝ)
     simp [y, sq_abs]
   have hxnorm : ‖x‖ = ‖v‖ := by simpa using hx
   have hynorm : ‖y‖ = ‖v‖ := hnorm.trans hxnorm
-  have hy : y ∈ sphere (0 : E) ‖v‖ := by simpa using hynorm
   have hyne : y ≠ 0 := by
     intro h
     have hz : ‖v‖ = 0 := by simpa [h] using hynorm.symm
@@ -82,7 +82,28 @@ theorem nonnegative_maximal_eigen [Nonempty ι] (M : Matrix ι ι ℝ)
   have he := T.prop.hasEigenvector_of_isMaxOn hyne hm'
   let lam : ℝ := ⨆ z : {z : E // z ≠ 0}, T.val.rayleighQuotient z
   have hvec : M.toEuclideanLin y = lam • y := Module.End.mem_eigenspace_iff.mp he.1
-  refine ⟨lam, fun p => y p, ?_, ?_, ?_⟩
+  have hrow : RowEigen M (fun p => y p) lam := by
+    intro p
+    have hp := congrArg (fun w : E => w p) hvec
+    change (∑ q, M p q * y q) = lam * y p at hp
+    exact hp
+  have hvalue : T.val.reApplyInnerSelf y = lam * ‖y‖ ^ 2 := by
+    change (Matrix.isSymmetric_toEuclideanLin_iff.mpr hs).toSelfAdjoint.val.reApplyInnerSelf y = _
+    rw [matrix_rayleigh_form M hs y, EuclideanSpace.real_norm_sq_eq]
+    unfold matrixQuadratic
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro p _
+    calc
+      (∑ q, M p q * (y p * y q)) = y p * (∑ q, M p q * y q) := by
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro q _
+        ring
+      _ = lam * (y p) ^ 2 := by
+        rw [hrow p]
+        ring
+  refine ⟨lam, fun p => y p, ?_, ?_, hrow, ?_⟩
   · by_contra h
     push_neg at h
     apply hyne
@@ -90,9 +111,55 @@ theorem nonnegative_maximal_eigen [Nonempty ι] (M : Matrix ι ι ℝ)
     simpa using h p
   · intro p
     exact abs_nonneg (x p)
-  · intro p
-    have hp := congrArg (fun w : E => w p) hvec
-    change (∑ q, M p q * y q) = lam * y p at hp
-    exact hp
+  · intro z
+    let w : E := toLp 2 z
+    by_cases hw : w = 0
+    · have hz (p : ι) : z p = 0 := by
+        change w p = (0 : E) p
+        exact congrArg (fun u : E => u p) hw
+      simp [matrixQuadratic, hz]
+    · let c : ℝ := ‖y‖ / ‖w‖
+      have hwpos : 0 < ‖w‖ := norm_pos_iff.mpr hw
+      have hc : 0 < c := div_pos (norm_pos_iff.mpr hyne) hwpos
+      have hnorm_scaled : ‖c • w‖ = ‖y‖ := by
+        rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hc.le]
+        exact div_mul_cancel₀ _ hwpos.ne'
+      have hmem : c • w ∈ sphere (0 : E) ‖y‖ := by simpa using hnorm_scaled
+      have hbound : matrixQuadratic M (fun p => c * z p) ≤ lam * ‖c • w‖ ^ 2 := by
+        calc
+          matrixQuadratic M (fun p => c * z p) = T.val.reApplyInnerSelf (c • w) :=
+            (matrix_rayleigh_form M hs (c • w)).symm
+          _ ≤ T.val.reApplyInnerSelf y := hm' hmem
+          _ = lam * ‖c • w‖ ^ 2 := by rw [hnorm_scaled, hvalue]
+      have hquadratic_scaled :
+          matrixQuadratic M (fun p => c * z p) = c ^ 2 * matrixQuadratic M z := by
+        unfold matrixQuadratic
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro p _
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro q _
+        ring
+      rw [hquadratic_scaled, norm_smul, Real.norm_eq_abs, abs_of_nonneg hc.le, mul_pow,
+        EuclideanSpace.real_norm_sq_eq, mul_left_comm lam (c ^ 2)] at hbound
+      apply le_of_not_gt
+      intro hlt
+      exact (not_lt_of_ge hbound) (mul_lt_mul_of_pos_left hlt (pow_pos hc 2))
+
+/-- A nonnegative eigenvector exists at a maximum of the Rayleigh form. -/
+theorem nonnegative_maximal_eigen [Nonempty ι] (M : Matrix ι ι ℝ)
+    (hs : M.IsHermitian) (hM : ∀ p q, 0 ≤ M p q) :
+    ∃ (lam : ℝ) (y : ι → ℝ), (∃ p, y p ≠ 0) ∧ (∀ p, 0 ≤ y p) ∧ RowEigen M y lam := by
+  obtain ⟨lam, y, hne, hy, he, _⟩ := nonnegative_maximal_eigen_rayleigh M hs hM
+  exact ⟨lam, y, hne, hy, he⟩
+
+/-- For a connected block, the eigenvector attaining the global Rayleigh bound is positive. -/
+theorem positive_maximal_eigen_rayleigh [Nonempty ι] (M : Matrix ι ι ℝ)
+    (hs : M.IsHermitian) (hM : ∀ p q, 0 ≤ M p q) (hcon : PositiveConnected M) :
+    ∃ (lam : ℝ) (y : ι → ℝ), (∀ p, 0 < y p) ∧ RowEigen M y lam ∧
+      ∀ z : ι → ℝ, matrixQuadratic M z ≤ lam * (∑ p, (z p) ^ 2) := by
+  obtain ⟨lam, y, hne, hy, he, hbound⟩ := nonnegative_maximal_eigen_rayleigh M hs hM
+  exact ⟨lam, y, nonnegative_eigen_positive M y lam hM hy hcon he hne, he, hbound⟩
 
 end Erdos1084
