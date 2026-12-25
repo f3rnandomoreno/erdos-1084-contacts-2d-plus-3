@@ -16,3 +16,10 @@ import Erdos1084
 #print axioms Erdos1084.critical_center
 #print axioms Erdos1084.critical_outside
 #print axioms Erdos1084.critical_contact_iff
+
+#print axioms Erdos1084.distanceBilinear_self
+#print axioms Erdos1084.distanceBilinear_nonneg
+#print axioms Erdos1084.distanceBilinear_combination
+#print axioms Erdos1084.distanceBilinear_cross_zero
+#print axioms Erdos1084.no_two_nonpositive_blocks
+#print axioms Erdos1084.distanceBilinear_eigen

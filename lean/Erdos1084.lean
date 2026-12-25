@@ -7,3 +7,5 @@ public import Erdos1084.Recurrence
 public import Erdos1084.Gram
 
 public import Erdos1084.Center
+
+public import Erdos1084.Spectral
