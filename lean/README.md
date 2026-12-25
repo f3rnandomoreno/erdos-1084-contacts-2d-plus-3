@@ -28,7 +28,11 @@ The verified baseline is `lean-formalization` at `3d6e23468c2abdd2a9d641acac4a36
 
 - `Erdos1084/BlockConsequences.lean` gives the critical-block size bound, both counting conclusions of Lemma 2(b), and existence of a supercritical block at `n = 2d + 3` in the sigma formulation.
 - `Erdos1084/NoncontactComponents.lean` verifies the block hypotheses on the connected components of the noncontact graph and gives supercritical existence at `n = 2d + 3`. CI and the 69-declaration audit passed at `c61a4e2` with standard axioms only. [CI run 51818447897](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51818447897)
-- `Erdos1084/ComponentDimensions.lean` uses a linear equivalence of affine relation spaces along `G.verticesEquivSigmaConnectedComponent` to state the dimension formula and upper bound of parts (b) and (c) on the original vertex type. It also gives the critical component count bound under the manuscript's hypotheses and uniqueness of the supercritical component at `n = 2d + 3`. The current checkout and its 75-declaration audit are pending CI.
+- `Erdos1084/ComponentDimensions.lean` uses a linear equivalence of affine relation spaces along `G.verticesEquivSigmaConnectedComponent` to state the dimension formula and upper bound of parts (b) and (c) on the original vertex type. It also gives the critical component count bound under the manuscript's hypotheses and uniqueness of the supercritical component at `n = 2d + 3`. CI and the 75-declaration audit passed at `b38bca3` with standard axioms only. [CI run 51823422608](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51823422608)
+
+## Counting lemma geometry
+
+- `Erdos1084/CountingGeometry.lean` normalizes positive critical eigenvectors, realizes half the distance kernel as a Gram matrix on the critical sphere, and gives the inclusion in (i). For (ii), it excludes supercritical components in the sphere restriction. For (iii), it identifies each critical component's center with the sphere center and gives a noncontact from each point off the sphere to that component. The component count and containment in (ii), the cardinality bound in (iv), and the edge count in (v) remain pending. The five new declarations and the resulting 80-declaration audit are pending CI.
 
 ## Attribution and scope
 

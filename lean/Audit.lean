@@ -87,3 +87,9 @@ import Erdos1084
 #print axioms Erdos1084.affineRelation_finrank_le_of_supercritical_component
 #print axioms Erdos1084.critical_component_count_of_no_super
 #print axioms Erdos1084.existsUnique_supercritical_component_of_card_eq_two_mul_add_three
+
+#print axioms Erdos1084.normalized_critical_weights
+#print axioms Erdos1084.sphere_distanceKernel_gram
+#print axioms Erdos1084.outside_component_on_critical_sphere
+#print axioms Erdos1084.sphere_component_maxEigenvalue_le_one
+#print axioms Erdos1084.critical_sphere_component_center_and_adj
