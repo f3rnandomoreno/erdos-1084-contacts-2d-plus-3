@@ -93,3 +93,12 @@ import Erdos1084
 #print axioms Erdos1084.outside_component_on_critical_sphere
 #print axioms Erdos1084.sphere_component_maxEigenvalue_le_one
 #print axioms Erdos1084.critical_sphere_component_center_and_adj
+
+#print axioms Erdos1084.noncontact_eigenvalue_le_rayleigh_of_embedding
+#print axioms Erdos1084.noncontact_restricted_component_subset
+#print axioms Erdos1084.noncontact_restricted_component_maxEigenvalue_le
+#print axioms Erdos1084.noncontact_component_subcritical_of_ne_supercritical
+#print axioms Erdos1084.noncontact_restricted_critical_component_subset
+#print axioms Erdos1084.noncontact_exists_critical_component_of_embedding
+#print axioms Erdos1084.noncontact_restricted_critical_component_packing
+#print axioms Erdos1084.critical_sphere_component_counts

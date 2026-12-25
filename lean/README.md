@@ -32,7 +32,21 @@ The verified baseline is `lean-formalization` at `3d6e23468c2abdd2a9d641acac4a36
 
 ## Counting lemma geometry
 
-- `Erdos1084/CountingGeometry.lean` normalizes positive critical eigenvectors, realizes half the distance kernel as a Gram matrix on the critical sphere, and gives the inclusion in (i). For (ii), it excludes supercritical components in the sphere restriction. For (iii), it identifies each critical component's center with the sphere center and gives a noncontact from each point off the sphere to that component. The component count and containment in (ii), the cardinality bound in (iv), and the edge count in (v) remain pending. The five new declarations and the resulting 80-declaration audit are pending CI.
+- `Erdos1084/CountingGeometry.lean` normalizes positive critical eigenvectors, realizes half the distance kernel as a Gram matrix on the critical sphere, and gives the inclusion in (i). For (ii), it excludes supercritical components in the sphere restriction. For (iii), it identifies each critical component's center with the sphere center and gives a noncontact from each point off the sphere to that component. CI and the 80-declaration audit passed at `b5ce024be04199070214ba92bcc3d62a54b1253c` with standard axioms only. [CI run 51825252988](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51825252988)
+- `Erdos1084/CountingComponents.lean` adds eight declarations for the remaining assertions of (ii) and the bound in (iv). For a separated finite configuration in finite dimension, the combined theorem takes a supercritical component and an embedded connected critical subset of it with positive eigenvector weights summing to one. The sphere of the weighted center has `a ≥ 1` and `a ≥ n − d − i` critical components, all contained in the supercritical component. The packing proof gives `2a + w ≤ |Z|` and yields `n + w ≤ 2d + i`, the additive form of (iv). The 88-declaration audit awaits CI. The edge count in (v) and the later structural arguments remain open in Lean.
+
+### Counting components report
+
+| Declaration | Scope |
+| --- | --- |
+| `noncontact_eigenvalue_le_rayleigh_of_embedding` | Extends a nonzero eigenvector by zero and compares its eigenvalue to a global Rayleigh bound. |
+| `noncontact_restricted_component_subset` | Maps any two vertices of a restricted component to the same ambient component. |
+| `noncontact_restricted_component_maxEigenvalue_le` | Bounds the maximal eigenvalue of a restricted component by that of its ambient component. |
+| `noncontact_component_subcritical_of_ne_supercritical` | Shows that every other ambient component is strictly subcritical. |
+| `noncontact_restricted_critical_component_subset` | Places every restricted critical component inside the ambient supercritical component. |
+| `noncontact_exists_critical_component_of_embedding` | Finds a critical component containing a connected critical subset when the ambient eigenvalues are at most one. |
+| `noncontact_restricted_critical_component_packing` | Counts at least two vertices per critical component alongside all vertices outside the supercritical component that belong to the restriction. |
+| `critical_sphere_component_counts` | Assembles (ii) and (iv) under the manuscript's critical-subset hypothesis. The positive count follows by embedding the subset into the sphere restriction and comparing Rayleigh bounds. |
 
 ## Attribution and scope
 

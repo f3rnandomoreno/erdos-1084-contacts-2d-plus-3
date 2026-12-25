@@ -29,3 +29,5 @@ public import Erdos1084.NoncontactComponents
 public import Erdos1084.ComponentDimensions
 
 public import Erdos1084.CountingGeometry
+
+public import Erdos1084.CountingComponents
