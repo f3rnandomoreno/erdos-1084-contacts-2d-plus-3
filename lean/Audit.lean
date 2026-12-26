@@ -218,3 +218,26 @@ import Erdos1084
 #print axioms Erdos1084.noncontact_exists_cross_polytope
 #print axioms Erdos1084.noncontactGraph_edgeSet_ncard_finset
 #print axioms Erdos1084.theorem1_i
+
+#print axioms Erdos1084.signValue
+#print axioms Erdos1084.crossPolytopeVertex
+#print axioms Erdos1084.crossPolytopeVertices
+#print axioms Erdos1084.crossPolytopeContactCount
+#print axioms Erdos1084.contactRadius
+#print axioms Erdos1084.contactThreshold
+#print axioms Erdos1084.signPoint
+#print axioms Erdos1084.crossPolytopeVertex_injective
+#print axioms Erdos1084.crossPolytopeVertices_card
+#print axioms Erdos1084.containsCrossPolytope_iff_exists_vertices_subset
+#print axioms Erdos1084.contactRadius_eq_iff
+#print axioms Erdos1084.signPoint_coord
+#print axioms Erdos1084.dist_crossPolytopeVertex_sq
+#print axioms Erdos1084.signPoint_separated
+#print axioms Erdos1084.crossPolytope_contact_classification
+#print axioms Erdos1084.contactThreshold_mul
+#print axioms Erdos1084.signPoint_dist_sq
+#print axioms Erdos1084.signPoint_dist_ge_one_iff
+#print axioms Erdos1084.signPoint_dist_eq_one_iff
+#print axioms Erdos1084.contactThreshold_eq_natCast_iff
+#print axioms Erdos1084.contactThreshold_integral_iff_exceptional
+#print axioms Erdos1084.exceptional_of_full_crossPolytope_contacts

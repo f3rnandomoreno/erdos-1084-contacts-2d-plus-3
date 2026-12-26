@@ -243,6 +243,29 @@ CI verified 179 declarations at `98b8031`, including the sphere and critical pai
 
 Codex authored the five Lean declarations in this stage. Lean 4.36.0 checked the new module, the aggregate import, and an expanded finite-set application locally using existing dependency artifacts. The CI workflow's audit validator accepted all 184 declarations locally with dependencies limited to `propext`, `Classical.choice`, and `Quot.sound`. Parts (ii) and (iii) remain to be formalized.
 
+### Contacts with the cross-polytope (Section 3)
+
+`Erdos1084/CrossPolytopeContacts.lean` formalizes the outside-point lemma in a translated orthonormal basis. The separation hypothesis already excludes membership in the vertex set, since a vertex has distance zero from itself. The proof expresses separation as a bound on each centered coordinate and derives the contact equation for each signed axis.
+
+| Declaration | Scope |
+| --- | --- |
+| `signValue`, `crossPolytopeVertex`, `crossPolytopeVertices` | Encode the two signs and the translated signed vertices at radius `1/√2`. |
+| `crossPolytopeContactCount` | Counts the vertices at unit distance from a point. |
+| `contactRadius`, `contactThreshold`, `signPoint` | Define the manuscript's `c`, `h*`, and `z(s)` in basis coordinates. |
+| `crossPolytopeVertex_injective`, `crossPolytopeVertices_card` | The signed labels give distinct vertices, so the vertex set has size `2d`. |
+| `containsCrossPolytope_iff_exists_vertices_subset` | Identifies `ContainsCrossPolytope` from part (i) with inclusion of the signed vertex set for some center and basis. |
+| `contactRadius_eq_iff` | In positive dimension, `c` is the unique nonnegative solution of `d*a² − 1/2 = √2*a`. |
+| `signPoint_coord`, `dist_crossPolytopeVertex_sq` | Give the centered coordinates of `z(s)` and the squared distance from any point to a signed vertex. |
+| `signPoint_separated`, `crossPolytope_contact_classification` | Every sign point is separated from the vertex set. A separated point has at most `d` contacts, with equality exactly at sign points, in positive dimension. |
+| `contactThreshold_mul`, `signPoint_dist_sq` | Establish `4c²h* = 1` for positive `d` and express squared distance as `4c²` times Hamming distance. |
+| `signPoint_dist_ge_one_iff`, `signPoint_dist_eq_one_iff` | Identify separation with Hamming distance at least `h*` and contact with Hamming distance equal to `h*`. |
+| `contactThreshold_eq_natCast_iff`, `contactThreshold_integral_iff_exceptional` | The threshold is integral exactly for `d = 4m(m+1)` and then equals `2m²`. The arithmetic statement also includes `d = 0`, as in `Exceptional`. |
+| `exceptional_of_full_crossPolytope_contacts` | A unit-distance pair of separated points with `d` contacts each forces an exceptional dimension. |
+
+The existing draft is from GPT-6.2 Sol High, with proof fixes and integration by Codex. The CI baseline at `6ab054f` covers 184 declarations. Lean 4.36.0 checked the new module, the aggregate import, and examples linking part (i) to the contact classification and checking dimensions 24 and 15. The workflow's validator accepted all 206 audit entries locally, including all 22 new public declarations, with dependencies limited to `propext`, `Classical.choice`, and `Quot.sound`.
+
+Parts (ii) and (iii) remain open in Lean. The upper bound still needs the contact tally for a cross-polytope with three extra points and its assembly with part (i). The lower bound still needs the exceptional construction with disjoint sign supports and the nonexceptional construction using continuity.
+
 ## Attribution and scope
 
 The matrix, spectral classification, center and successive-removal ideas are credited in the manuscript to [backlands420](https://github.com/backlands420/erdos-1084-near-cross-polytope). The new contributions are the lower-bound construction for 2d+3, stronger counting Lemma 6(v), and central-block nesting (Lemma 9). Formalizing the predecessor lemmas is necessary groundwork, not a new independent discovery. The exact d=15 construction (33 points, 466 contacts, 62 noncontacts) is a later regression checkpoint, not a general proof.
@@ -253,7 +276,7 @@ The matrix, spectral classification, center and successive-removal ideas are cre
 2. Independently review the general recurrence bound (Lemma 10) and the use of the recurrence in Lemma 11 against the manuscript.
 3. Formalize the squared-distance Gram identity and the rank/nullity argument, component decomposition and critical/super classification. Identify/derive the needed Perron–Frobenius lemmas in Mathlib, including support and positive vector.
 4. The counting, removal, arithmetic, and geometry results now prove the structural theorem.
-5. Formalize cross-polytope contact classification, exceptional dimensions, and constructive lower bounds to prove the equality and lower-bound statements. Check correspondence with Formal Conjectures.
+5. Use the cross-polytope contact classification and exceptional-dimension criterion to formalize the remaining contact tally and both lower-bound constructions. Assemble parts (ii) and (iii) and check correspondence with Formal Conjectures.
 6. Require no unfinished proofs or new axioms; independent Comparator and Palomar preflight on an immutable snapshot. Obtain author confirmation of exact submission, and separate confirmation of permanent registration after editorial review. Only then add solved variants upstream.
 
 The first progress is AI-assisted; authorship and source/license of the existing paper are preserved. Disclose exact provenance and review status for each new snapshot. We do not represent the previous review as validation of untested new Lean code.
