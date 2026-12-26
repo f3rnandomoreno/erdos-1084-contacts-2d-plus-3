@@ -111,19 +111,23 @@ Lean 4.36.0 checked `WComponents.lean` against the existing Mathlib artifacts. B
 
 ## Removing points and central-block existence
 
-`Erdos1084/CentralBlock.lean` formalizes the incidence argument in the existence part of the central-block lemma. The Lean proofs in this stage are by GPT-6.2 Sol High.
+`Erdos1084/GraphBlocks.lean` constructs maximal blocks in finite graphs. `Erdos1084/CentralBlock.lean` applies the incidence argument to these blocks for the existence part of the central-block lemma. The Lean proofs in this stage are by GPT-6.2 Sol High.
 
 | Declaration | Scope |
 | --- | --- |
+| `IsCutVertex`, `IsBlock` | A cut vertex of a connected graph is a vertex whose deletion breaks reachability between remaining vertices. A block is a maximal connected subgraph whose vertex deletions are preconnected, including the empty deletion of a one-vertex block. |
+| `exists_isBlock_ge`, `exists_block_containing_vertex`, `exists_block_containing_edge` | Finiteness lets any connected subgraph without cut vertices extend to a maximal one. In particular every vertex and every edge is covered by a block. |
+| `IsBlock.reachable_after_delete` | After deleting a vertex of a block, the walks in the remaining subgraph give reachability in the corresponding ambient deletion. |
 | `exists_mutual_neighbor_of_isAcyclic` | A choice of one neighbour at each vertex of a nonempty finite acyclic graph forces an edge whose endpoints choose each other. Without such an edge the choices would inject the vertices into the edge set, contradicting the forest edge bound. |
 | `blockCutIncidence`, `exists_block_preferred_at_every_cut` | The incidence graph on the disjoint sum of block and cut-vertex labels has an edge exactly when the cut vertex belongs to the block. Under acyclicity and with at least one block, a choice of one incident block at each cut vertex gives a block chosen by all its incident cut vertices. This includes the case with zero cut vertices. |
 | `exists_central_block_of_incidence` | The selected component at each cut vertex must meet an incident block away from that vertex. For incident blocks, intersection with the selected component must imply containment after deleting the vertex. Under these local hypotheses, a central block exists. |
 | `exists_central_block_of_deleted_components` | For a connected ambient graph and supplied blocks with acyclic incidence, proves those two local hypotheses using coverage of edges incident to the cut vertices and reachability between the remaining vertices of each incident block in the deleted graph. The selected sets are connected components of the respective deleted graphs. |
+| `graphBlockCutIncidence`, `exists_central_block_of_isAcyclic` | Uses the maximal blocks and cut vertices of the finite connected graph as labels. Block nonemptiness, edge coverage and reachability after deletion follow from the construction. Given acyclicity of this incidence graph, the theorem produces a central block for any selection of deletion components. |
 | `NoncontactRobust`, `noncontact_robust_survivors` | For a separated configuration with a specified supercritical component, robustness asks for a supercritical survivor after deleting each vertex of that component. The survivor is unique, its vertices lie in the original supercritical component, and every other component after the deletion is strictly subcritical. |
 
-Lean 4.36.0 checked this module locally against the existing Mathlib artifacts. The targeted audit of its seven declarations used only standard axioms. `Audit.lean` lists 122 declarations for external CI.
+Lean 4.36.0 checked both modules and the aggregate import locally using existing build artifacts. All 130 declarations in `Audit.lean`, including eight from this stage, passed the standard-axiom check.
 
-To apply the conditional graph theorem to `H[S_Q]`, construct the actual maximal blocks and cut vertices, prove acyclicity of their incidence and verify edge coverage and reachability after deletion. Also identify the survivor from the deletion in `H[Q]` with a component of the deletion in `H[S_Q]`. These steps are pending, as are parts (a) and (b) of the lemma and nesting.
+To apply the conditional graph theorem to `H[S_Q]`, it remains to prove acyclicity of its block-cut incidence graph and to identify the survivor from the deletion in `H[Q]` with a component of the deletion in `H[S_Q]`. Parts (a) and (b) of the lemma and nesting also remain open in Lean.
 
 ## Attribution and scope
 

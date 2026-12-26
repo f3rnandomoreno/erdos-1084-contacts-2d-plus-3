@@ -41,4 +41,5 @@ public import Erdos1084.GramMoments
 public import Erdos1084.WGeometry
 public import Erdos1084.WCircumcenter
 public import Erdos1084.WComponents
+public import Erdos1084.GraphBlocks
 public import Erdos1084.CentralBlock

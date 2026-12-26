@@ -1,6 +1,7 @@
 module
 
 public import Erdos1084.CountingEdges
+public import Erdos1084.GraphBlocks
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 
 @[expose] public section
@@ -116,6 +117,31 @@ theorem exists_central_block_of_deleted_components {B C V : Type*}
   obtain ⟨p, hp⟩ := hb c hc (show x.val ∈ blocks b \ {cut c} from ⟨hx, x.property⟩)
   have heq : p.val = x := Subtype.ext hp
   exact heq ▸ p.property
+
+/-- The incidence graph of the maximal blocks and cut vertices of `G`. -/
+def graphBlockCutIncidence {V : Type*} (G : SimpleGraph V) :
+    SimpleGraph ({B : G.Subgraph // IsBlock B} ⊕ {v : V // IsCutVertex G v}) :=
+  blockCutIncidence (fun B => B.val.verts) Subtype.val
+
+/-- For the actual maximal blocks, acyclicity of the block-cut incidence graph
+is enough to apply the central-block argument to any selection of deletion components. -/
+theorem exists_central_block_of_isAcyclic {V : Type*} [Fintype V]
+    (G : SimpleGraph V) (hconn : G.Connected) (hacyclic : (graphBlockCutIncidence G).IsAcyclic)
+    (D : ∀ c : {v : V // IsCutVertex G v}, (G.induce {x | x ≠ c.val}).ConnectedComponent) :
+    ∃ B : G.Subgraph, IsBlock B ∧ ∀ c : {v : V // IsCutVertex G v}, c.val ∈ B.verts →
+      ∀ x : {x : V // x ≠ c.val}, x.val ∈ B.verts →
+        (G.induce {x | x ≠ c.val}).connectedComponentMk x = D c := by
+  obtain ⟨v⟩ := hconn.nonempty
+  obtain ⟨B, hB, _⟩ := exists_block_containing_vertex (G := G) v
+  let : Nonempty {B : G.Subgraph // IsBlock B} := ⟨⟨B, hB⟩⟩
+  obtain ⟨K, hK⟩ := exists_central_block_of_deleted_components G hconn
+    (fun B : {B : G.Subgraph // IsBlock B} => B.val.verts) Subtype.val hacyclic
+    (by
+      intro c q hcq
+      obtain ⟨K, hK, hadj⟩ := exists_block_containing_edge hcq
+      exact ⟨⟨K, hK⟩, hadj.fst_mem, hadj.snd_mem⟩)
+    (fun K _ hc x y hx hy => K.property.reachable_after_delete hc x y hx hy) D
+  exact ⟨K.val, K.property, hK⟩
 
 section Noncontact
 

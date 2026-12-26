@@ -137,10 +137,19 @@ import Erdos1084
 #print axioms Erdos1084.affineIndependent_outside_supercritical_component
 #print axioms Erdos1084.three_mul_w_le_two_mul_d_of_supercritical_component
 
+#print axioms Erdos1084.IsCutVertex
+#print axioms Erdos1084.IsBlock
+#print axioms Erdos1084.exists_isBlock_ge
+#print axioms Erdos1084.exists_block_containing_vertex
+#print axioms Erdos1084.exists_block_containing_edge
+#print axioms Erdos1084.IsBlock.reachable_after_delete
+
 #print axioms Erdos1084.exists_mutual_neighbor_of_isAcyclic
 #print axioms Erdos1084.blockCutIncidence
 #print axioms Erdos1084.exists_block_preferred_at_every_cut
 #print axioms Erdos1084.exists_central_block_of_incidence
 #print axioms Erdos1084.exists_central_block_of_deleted_components
+#print axioms Erdos1084.graphBlockCutIncidence
+#print axioms Erdos1084.exists_central_block_of_isAcyclic
 #print axioms Erdos1084.NoncontactRobust
 #print axioms Erdos1084.noncontact_robust_survivors
