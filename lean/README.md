@@ -109,6 +109,22 @@ The verified CI baseline is `lean-formalization` at `b4ad01ae2c031c0dc36181e5c4a
 
 Lean 4.36.0 checked `WComponents.lean` against the existing Mathlib artifacts. Both new declarations use only `propext`, `Classical.choice`, and `Quot.sound` in the targeted audit. `Audit.lean` lists 115 declarations for external CI.
 
+## Removing points and central-block existence
+
+`Erdos1084/CentralBlock.lean` formalizes the incidence argument in the existence part of the central-block lemma. The Lean proofs in this stage are by GPT-6.2 Sol High.
+
+| Declaration | Scope |
+| --- | --- |
+| `exists_mutual_neighbor_of_isAcyclic` | A choice of one neighbour at each vertex of a nonempty finite acyclic graph forces an edge whose endpoints choose each other. Without such an edge the choices would inject the vertices into the edge set, contradicting the forest edge bound. |
+| `blockCutIncidence`, `exists_block_preferred_at_every_cut` | The incidence graph on the disjoint sum of block and cut-vertex labels has an edge exactly when the cut vertex belongs to the block. Under acyclicity and with at least one block, a choice of one incident block at each cut vertex gives a block chosen by all its incident cut vertices. This includes the case with zero cut vertices. |
+| `exists_central_block_of_incidence` | The selected component at each cut vertex must meet an incident block away from that vertex. For incident blocks, intersection with the selected component must imply containment after deleting the vertex. Under these local hypotheses, a central block exists. |
+| `exists_central_block_of_deleted_components` | For a connected ambient graph and supplied blocks with acyclic incidence, proves those two local hypotheses using coverage of edges incident to the cut vertices and reachability between the remaining vertices of each incident block in the deleted graph. The selected sets are connected components of the respective deleted graphs. |
+| `NoncontactRobust`, `noncontact_robust_survivors` | For a separated configuration with a specified supercritical component, robustness asks for a supercritical survivor after deleting each vertex of that component. The survivor is unique, its vertices lie in the original supercritical component, and every other component after the deletion is strictly subcritical. |
+
+Lean 4.36.0 checked this module locally against the existing Mathlib artifacts. The targeted audit of its seven declarations used only standard axioms. `Audit.lean` lists 122 declarations for external CI.
+
+To apply the conditional graph theorem to `H[S_Q]`, construct the actual maximal blocks and cut vertices, prove acyclicity of their incidence and verify edge coverage and reachability after deletion. Also identify the survivor from the deletion in `H[Q]` with a component of the deletion in `H[S_Q]`. These steps are pending, as are parts (a) and (b) of the lemma and nesting.
+
 ## Attribution and scope
 
 The matrix, spectral classification, center and successive-removal ideas are credited in the manuscript to [backlands420](https://github.com/backlands420/erdos-1084-near-cross-polytope). The new contributions are the lower-bound construction for 2d+3, stronger counting Lemma 6(v), and central-block nesting (Lemma 9). Formalizing the predecessor lemmas is necessary groundwork, not a new independent discovery. The exact d=15 construction (33 points, 466 contacts, 62 noncontacts) is a later regression checkpoint, not a general proof.
