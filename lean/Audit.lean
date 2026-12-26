@@ -156,9 +156,13 @@ import Erdos1084
 
 #print axioms Erdos1084.connected_no_cut_sup
 #print axioms Erdos1084.IsBlock.inter_verts_subsingleton
+#print axioms Erdos1084.IsBlock.cycle_support_subset
 #print axioms Erdos1084.graphBlockCutIncidence_isAcyclic
 
 #print axioms Erdos1084.componentDeletionEmbedding
 #print axioms Erdos1084.exists_component_of_componentDeletion
 #print axioms Erdos1084.noncontact_robust_survivors_in_component
 #print axioms Erdos1084.exists_noncontact_central_block
+
+#print axioms Erdos1084.IsBlock.exists_separating_cut
+#print axioms Erdos1084.noncontact_central_block_exterior_subcritical

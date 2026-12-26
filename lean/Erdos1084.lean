@@ -45,3 +45,4 @@ public import Erdos1084.GraphBlocks
 public import Erdos1084.CentralBlock
 public import Erdos1084.BlockUnions
 public import Erdos1084.NoncontactCentralBlock
+public import Erdos1084.CentralBlockSeparation

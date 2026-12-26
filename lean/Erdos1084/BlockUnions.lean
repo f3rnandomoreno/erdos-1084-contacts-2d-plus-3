@@ -103,6 +103,23 @@ private theorem cycle_support_delete_preconnected {W : Type*} {I : SimpleGraph W
       exact ⟨fun hx => ⟨hx, fun h => ha (h ▸ hx)⟩, And.left⟩
     exact hset ▸ p.connected_induce_support.preconnected
 
+/-- A cycle meeting a block at two distinct vertices lies entirely in the block. -/
+theorem IsBlock.cycle_support_subset {B : G.Subgraph} (hB : IsBlock B)
+    {r : V} {p : G.Walk r r} (hp : p.IsCycle)
+    (hmeets : (B.verts ∩ {v | v ∈ p.support}).Nontrivial) :
+    {v | v ∈ p.support} ⊆ B.verts := by
+  let C := (⊤ : G.Subgraph).induce {v | v ∈ p.support}
+  have hC : C.Connected := connected_induce_iff.mp p.connected_induce_support
+  have hdelete (v : V) (_ : v ∈ C.verts) : (C.induce (C.verts \ {v})).Preconnected := by
+    have heq : C.induce (C.verts \ {v}) =
+        (⊤ : G.Subgraph).induce {x | x ∈ p.support ∧ x ≠ v} := by
+      ext <;> (simp [C]; tauto)
+    rw [heq]
+    exact preconnected_induce_iff.mp (cycle_support_delete_preconnected hp v)
+  have hle : B ⊔ C ≤ B :=
+    hB.2 (connected_no_cut_sup hB.1.1 hC hB.1.2 hdelete hmeets) le_sup_left
+  exact (le_sup_right.trans hle).1
+
 section Incidence
 
 variable (G : SimpleGraph V)
