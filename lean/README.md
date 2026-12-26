@@ -139,7 +139,20 @@ Lean 4.36.0 checked both modules and the aggregate import locally using existing
 
 Lean 4.36.0 checked the new module and the aggregate import using installed artifacts. The local CI audit check accepted all 133 declarations and found only standard axioms.
 
-The acyclicity theorem supplies the hypothesis of `exists_central_block_of_isAcyclic`. The application to `H[S_Q]` still requires identifying the survivor from the deletion in `H[Q]` with a component of the deletion in `H[S_Q]`. Parts (a) and (b) of the lemma and nesting also remain open in Lean.
+### Central-block existence for the noncontact graph
+
+`Erdos1084/NoncontactCentralBlock.lean` proves the existence part of the central-block lemma in the manuscript for a robust, unit-separated configuration.
+
+| Declaration | Scope |
+| --- | --- |
+| `componentDeletionEmbedding` | Embeds the induced deletion of a connected component into the ambient deletion by the same vertex. |
+| `exists_component_of_componentDeletion` | An ambient deletion component contained in the original component is the image of a component of the restricted deletion, with equality of supports. |
+| `noncontact_robust_survivors_in_component` | For every deleted vertex of the original supercritical component, identifies the support of the supercritical survivor in `H[Q]` after deletion with the image of a component of the deletion in `H[S_Q]`. |
+| `exists_noncontact_central_block` | Applies block-cut incidence acyclicity to `H[S_Q]`. For each cut vertex of the resulting maximal block, all its remaining vertices belong to the supercritical survivor. The assumptions are unit separation, supercriticality of `S_Q`, and robustness. |
+
+Lean 4.36.0 checked the new module and the aggregate import against installed artifacts. The CI audit validator accepted all 137 declarations locally with standard axioms only.
+
+Parts (a) and (b) of the central-block lemma and the nesting lemma remain open in Lean.
 
 ## Attribution and scope
 
