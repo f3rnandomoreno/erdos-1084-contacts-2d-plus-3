@@ -257,3 +257,17 @@ import Erdos1084
 #print axioms Erdos1084.contactNum_le_f
 #print axioms Erdos1084.exists_exceptional_configuration
 #print axioms Erdos1084.theorem1_iii_exceptional
+
+#print axioms Erdos1084.contactThreshold_floor_bounds
+#print axioms Erdos1084.lowerDiscriminant
+#print axioms Erdos1084.lowerRoot
+#print axioms Erdos1084.continuous_lowerRoot
+#print axioms Erdos1084.lowerRoot_equation
+#print axioms Erdos1084.lowerRoot_endpoints
+#print axioms Erdos1084.abs_lt_lowerRoot
+#print axioms Erdos1084.lowerDistanceGap
+#print axioms Erdos1084.exists_lowerDistanceGap_eq_zero
+#print axioms Erdos1084.exists_nonexceptional_configuration
+#print axioms Erdos1084.theorem1_iii_nonexceptional
+#print axioms Erdos1084.theorem1_iii
+#print axioms Erdos1084.theorem1_ii

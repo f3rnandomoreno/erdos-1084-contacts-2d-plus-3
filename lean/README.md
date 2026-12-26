@@ -1,12 +1,18 @@
-# Erdős 1084 formalization — work in progress, not a certified solution
+# Lean formalization of Theorem 1 for Erdős Problem #1084
 
-Theorem 1(i), the upper bound in Theorem 1(ii), and the exceptional lower bound in Theorem 1(iii) of the manuscript (23 Dec 2026) have been checked locally in Lean. The nonexceptional lower bound remains open in Lean. The general Erdős problem stays open. Erdős Problem a Day reviewed the manuscript. [Manuscript review](https://erdosproblemaday.com/submission/y6g8x8)
+Lean 4.36.0 has checked all three parts of Theorem 1 from the 23 Dec 2026 manuscript. The theorem concerns `n = 2d + 3` and gives a partial result for Erdős Problem #1084. The original question about fixed `d ≥ 3` as `n → ∞` remains open. Erdős Problem a Day reviewed the manuscript. [Manuscript review](https://erdosproblemaday.com/submission/y6g8x8)
+
+| Declaration | Manuscript claim |
+| --- | --- |
+| `theorem1_i : structuralGoal` | For `d ≥ 10`, a separated set of `2d + 3` points with at most `4d + 2` noncontacts contains a regular cross-polytope of edge length one. |
+| `theorem1_ii : equalityGoal` | For `d ≥ 10`, the maximum contact count is `2d² + d + 3` when `d = 4m(m+1)` for a natural `m`, and `2d² + d + 1` otherwise. |
+| `theorem1_iii : lowerGoal` | For `d ≥ 5`, the corresponding contact counts are lower bounds on the maximum. |
 
 ## Initial milestone
 
 The first milestone was `lean-formalization` at `3d6e23468c2abdd2a9d641acac4a363c77829b98`. CI and the strict audit of 39 declarations passed at that commit, including the two-block proof of Lemma 2(a). [CI run 51805557368](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51805557368)
 
-- `Erdos1084/Arithmetic.lean`: proposed kernel-checked replacement of the only finite certificate used in the paper, and the large-d edge-count arithmetic. These arithmetic results passed CI at commit `328cb91e64dd07761b2ec4575d89c780f6b672c8` ([run](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51794166591)), with only standard axioms, and depend on the geometric reduction proved separately in the manuscript. No mathematical claim is marked as verified before CI succeeds.
+- `Erdos1084/Arithmetic.lean` gives a kernel-checked replacement for the finite certificate used in the paper and proves the large-d edge-count arithmetic. The arithmetic results passed CI at commit `328cb91e64dd07761b2ec4575d89c780f6b672c8` with standard axioms only. [CI run 51794166591](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51794166591)
 - `Erdos1084/Recurrence.lean`: direct potential proof of the general removal-count bound. All three declarations passed CI at `f95dd16b00ea2aa832a43fd701da37af0f5cdea9` ([run](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51794686719)), with only standard axioms.
 - `Erdos1084/Gram.lean`: squared-distance identity and positivity on the sum-zero hyperplane (equation (form) of the manuscript). Four declarations passed CI at `29d3ab5eeafcca5040e8cf01d580713cea01aa0b` ([run](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51795804216)), using only the three standard axioms.
 - `Erdos1084/Center.lean`: weighted variance, critical center and contact-equivalence lemmas. Four declarations passed CI at `e77de03417e2f231a3063b196759beb671aa198f` ([run](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51796982963)), standard axioms only.
@@ -33,7 +39,7 @@ The first milestone was `lean-formalization` at `3d6e23468c2abdd2a9d641acac4a363
 ## Counting lemma geometry
 
 - `Erdos1084/CountingGeometry.lean` normalizes positive critical eigenvectors, realizes half the distance kernel as a Gram matrix on the critical sphere, and gives the inclusion in (i). For (ii), it excludes supercritical components in the sphere restriction. For (iii), it identifies each critical component's center with the sphere center and gives a noncontact from each point off the sphere to that component. CI and the 80-declaration audit passed at `b5ce024be04199070214ba92bcc3d62a54b1253c` with standard axioms only. [CI run 51825252988](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51825252988)
-- `Erdos1084/CountingComponents.lean` adds eight declarations for the remaining assertions of (ii) and the bound in (iv). For a separated finite configuration in finite dimension, the combined theorem takes a supercritical component and an embedded connected critical subset of it with positive eigenvector weights summing to one. The sphere of the weighted center has `a ≥ 1` and `a ≥ n − d − i` critical components, all contained in the supercritical component. The packing proof gives `2a + w ≤ |Z|` and yields `n + w ≤ 2d + i`, the additive form of (iv). CI and the 88-declaration audit passed at `0f3ac4eb` with standard axioms only. [CI run 51830164861](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51830164861). The later structural arguments remain open in Lean.
+- `Erdos1084/CountingComponents.lean` adds eight declarations for the remaining assertions of (ii) and the bound in (iv). For a separated finite configuration in finite dimension, the combined theorem takes a supercritical component and an embedded connected critical subset of it with positive eigenvector weights summing to one. The sphere of the weighted center has `a ≥ 1` and `a ≥ n − d − i` critical components, all contained in the supercritical component. The packing proof gives `2a + w ≤ |Z|` and yields `n + w ≤ 2d + i`, the additive form of (iv). CI and the 88-declaration audit passed at `0f3ac4eb` with standard axioms only. [CI run 51830164861](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51830164861)
 
 ### Counting components report
 
@@ -241,7 +247,7 @@ CI verified 179 declarations at `98b8031`, including the sphere and critical pai
 | `noncontactGraph_edgeSet_ncard_finset` | Identifies the graph edge count on the point subtype with the unordered-pair count `noncontactNum`. |
 | `theorem1_i` | Proves the existing `structuralGoal` with its exact hypotheses and conclusion. |
 
-Codex authored the five Lean declarations in this stage. Lean 4.36.0 checked the new module, the aggregate import, and an expanded finite-set application locally using existing dependency artifacts. The CI workflow's audit validator accepted all 184 declarations locally with dependencies limited to `propext`, `Classical.choice`, and `Quot.sound`. Parts (ii) and (iii) remain to be formalized.
+Codex authored the five Lean declarations in this stage. Lean 4.36.0 checked the new module, the aggregate import, and an expanded finite-set application locally using existing dependency artifacts. The CI workflow's audit validator accepted all 184 declarations locally with dependencies limited to `propext`, `Classical.choice`, and `Quot.sound`.
 
 ### Contacts with the cross-polytope (Section 3)
 
@@ -287,21 +293,18 @@ The coordinate-block and Hamming-distance lemmas apply to arbitrary block sizes.
 
 Codex authored the Lean changes on top of the 212-declaration CI baseline at `18b4de9`. Lean 4.36.0 checked the touched modules and aggregate import using existing artifacts. The CI validator accepted all 220 audit entries locally with dependencies limited to `propext`, `Classical.choice`, and `Quot.sound`. Local examples checked the 19-point witness with 139 contacts in dimension 8 and equality in dimension 24.
 
-### Remaining nonexceptional lower bound
+### Nonexceptional lower bound and completion of Theorem 1
 
-For `d ≥ 5` with `¬ Exceptional d`, let `h = ⌊h*⌋` and place the `h` negative signs of two sign points in disjoint blocks away from the first coordinate. Their Hamming distance `2h > h*` gives strict separation. The remaining Lean work is to formalize the continuous larger root `a(u)` of `√2 a = u² + (d − 1)a² − 1/2` for `u ∈ [−c, c]`, where `c = contactRadius d`. Use the opposite signs of the squared distance to a sign point minus one at the endpoints to obtain an interior `u` for which `(u, a(u), …, a(u))` touches both sign points. This point must have exactly `d − 1` vertex contacts and be separated from every vertex. The resulting union must have `2d + 3` points and `2d² + d + 1` contacts.
+[`Erdos1084/NonexceptionalLowerBound.lean`](Erdos1084/NonexceptionalLowerBound.lean) formalizes the construction for `d ≥ 5` with `¬ Exceptional d`. The floor bounds for `h = ⌊h*⌋` allow two disjoint blocks of `h` negative signs outside the first coordinate. The two sign points are strictly separated because their Hamming distance is `2h > h*`. The proof constructs the continuous larger root `a(u)` of `√2 a = u² + (d − 1)a² − 1/2` on `[-c, c]`, where `c = contactRadius d`. The intermediate value theorem gives an interior `u` for which `(u, a(u), …, a(u))` touches both sign points. This point is separated from every cross-polytope vertex and touches exactly `d − 1` of them. The union has `2d + 3` points and exactly `2d² + d + 1` contacts.
+
+`theorem1_iii_nonexceptional` turns this witness into a lower bound. `theorem1_iii` joins the two lower-bound cases, and `theorem1_ii` combines the lower bound with `theorem1_ii_upper`. The aggregate `Erdos1084` import exposes all three parts.
+
+Sol High drafted this module on top of `d0fcc6f`, the 220-declaration baseline. Codex corrected the proof and integrated the module. Lean 4.36.0 checked the module, the aggregate import, and the fully expanded signatures for all three parts locally using existing artifacts. The CI workflow's validator accepted all 233 audit entries locally, including the 13 new public declarations, with dependencies limited to `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Attribution and scope
 
 The matrix, spectral classification, center and successive-removal ideas are credited in the manuscript to [backlands420](https://github.com/backlands420/erdos-1084-near-cross-polytope). The new contributions are the lower-bound construction for 2d+3, stronger counting Lemma 6(v), and central-block nesting (Lemma 9). Formalizing the predecessor lemmas is necessary groundwork, not a new independent discovery. The exact d=15 construction (33 points, 466 contacts, 62 noncontacts) is a later regression checkpoint, not a general proof.
 
-## Roadmap
+## Review status
 
-1. Compile and independently audit the recurrence and integer inequalities, include negative controls.
-2. Independently review the general recurrence bound (Lemma 10) and the use of the recurrence in Lemma 11 against the manuscript.
-3. Formalize the squared-distance Gram identity and the rank/nullity argument, component decomposition and critical/super classification. Identify/derive the needed Perron–Frobenius lemmas in Mathlib, including support and positive vector.
-4. The counting, removal, arithmetic, and geometry results now prove the structural theorem.
-5. Formalize the nonexceptional lower-bound construction, combine both cases with the upper bound to finish part (ii), and check correspondence with Formal Conjectures.
-6. Require no unfinished proofs or new axioms; independent Comparator and Palomar preflight on an immutable snapshot. Obtain author confirmation of exact submission, and separate confirmation of permanent registration after editorial review. Only then add solved variants upstream.
-
-The first progress is AI-assisted; authorship and source/license of the existing paper are preserved. Disclose exact provenance and review status for each new snapshot. We do not represent the previous review as validation of untested new Lean code.
+The completed Lean snapshot has local checks. External CI, independent review of the completed Lean snapshot, and correspondence with the current Formal Conjectures statement remain pending. The formalization is AI-assisted. The manuscript's authorship and license are preserved.
