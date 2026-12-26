@@ -176,7 +176,19 @@ Lean 4.36.0 checked `BlockUnions.lean`, `NoncontactCentralBlock.lean`, `CentralB
 
 Lean 4.36.0 checked the new module, the aggregate import, and `Audit.lean` locally using existing artifacts. The CI audit validator accepted all 145 declarations with dependencies limited to `propext`, `Classical.choice`, and `Quot.sound`.
 
-Part (b) of the central-block lemma and the main theorem remain open in Lean.
+### Central-block nullity (Lemma 8(b))
+
+`Erdos1084/CentralBlockNullity.lean` proves that every null vector on `S_Q` is determined by its coordinates on the central block. The row equations on an exterior component `J` have right-hand side `y u * N[J,u]`. The strict spectral bound in Lemma 8(a) gives a zero kernel for `I − N[J]`. In finite dimensions the resulting operator is surjective, so the exterior values are fixed multiples of `y u`.
+
+| Declaration | Scope |
+| --- | --- |
+| `distanceNullspace_row_of_deleted_component`, `distanceNullspace_deleted_component_solution` | Derive the row equation and solve it uniformly for every null vector. |
+| `noncontact_central_block_nullspace_restrict_injective` | Restriction to the coordinates of the central block is injective. |
+| `noncontact_central_block_nullspace_zero_neighbor` | At a zero block coordinate, the exterior neighbors vanish. If all but one block neighbor vanish, its nonzero edge weight forces the last coordinate to vanish. |
+| `noncontact_central_block_edge_nullity_le`, `noncontact_central_block_edge_affineRelation_finrank_le` | One endpoint determines the null vector. Lemma 2(c) gives the affine relation dimension bound of two. |
+| `noncontact_central_block_cycle_nullity_le`, `noncontact_central_block_cycle_affineRelation_finrank_le` | An isomorphism with `cycleGraph (n + 3)` orders the block vertices. Propagation from two consecutive coordinates bounds the nullity by two and Lemma 2(c) bounds the affine relation dimension by three. |
+
+The main theorem remains open in Lean.
 
 ## Attribution and scope
 

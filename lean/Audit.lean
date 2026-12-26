@@ -172,3 +172,12 @@ import Erdos1084
 #print axioms Erdos1084.noncontact_component_subcritical_of_meets_componentDeletion
 #print axioms Erdos1084.NoncontactCentral
 #print axioms Erdos1084.noncontact_central_block_nesting
+
+#print axioms Erdos1084.distanceNullspace_row_of_deleted_component
+#print axioms Erdos1084.distanceNullspace_deleted_component_solution
+#print axioms Erdos1084.noncontact_central_block_nullspace_restrict_injective
+#print axioms Erdos1084.noncontact_central_block_nullspace_zero_neighbor
+#print axioms Erdos1084.noncontact_central_block_edge_nullity_le
+#print axioms Erdos1084.noncontact_central_block_edge_affineRelation_finrank_le
+#print axioms Erdos1084.noncontact_central_block_cycle_nullity_le
+#print axioms Erdos1084.noncontact_central_block_cycle_affineRelation_finrank_le
