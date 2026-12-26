@@ -111,6 +111,21 @@ private theorem vertex_dist_sq (o : Point d) (b : OrthonormalBasis (Fin d) ℝ (
   · rw [ite_eq_right hpq, ite_eq_right (Ne.symm hpq)]
     cases p.2 <;> norm_num [signValue]
 
+/-- Distinct vertices of the signed cross-polytope are at distance at least one. -/
+theorem crossPolytopeVertices_separated (o : Point d)
+    (b : OrthonormalBasis (Fin d) ℝ (Point d)) :
+    Separated (crossPolytopeVertices o b) := by
+  classical
+  intro x hx y hy hne
+  obtain ⟨p, _, rfl⟩ := Finset.mem_image.mp hx
+  obtain ⟨q, _, rfl⟩ := Finset.mem_image.mp hy
+  apply (sq_le_sq₀ zero_le_one dist_nonneg).mp
+  rw [vertex_dist_sq]
+  by_cases h : p.1 = q.1
+  · have hs : p.2 ≠ q.2 := fun hs => hne (congrArg _ (Prod.ext h hs))
+    norm_num [h, hs]
+  · norm_num [h]
+
 private theorem vertex_noncontact_iff (o : Point d) (b : OrthonormalBasis (Fin d) ℝ (Point d))
     (p q : Fin d × Bool) :
     1 < dist (crossPolytopeVertex o b p) (crossPolytopeVertex o b q) ↔

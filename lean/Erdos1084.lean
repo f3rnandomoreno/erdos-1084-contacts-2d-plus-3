@@ -56,3 +56,4 @@ public import Erdos1084.Structural
 public import Erdos1084.CrossPolytope
 public import Erdos1084.CrossPolytopeContacts
 public import Erdos1084.UpperBound
+public import Erdos1084.LowerBound

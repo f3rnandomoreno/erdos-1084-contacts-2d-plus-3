@@ -244,7 +244,16 @@ import Erdos1084
 
 #print axioms Erdos1084.contactNum_add_noncontactNum
 #print axioms Erdos1084.contactNum_union
+#print axioms Erdos1084.crossPolytopeVertices_separated
 #print axioms Erdos1084.crossPolytope_contactNum
 #print axioms Erdos1084.contactNum_le_expectedContacts_of_vertices_subset
 #print axioms Erdos1084.contactNum_le_expectedContacts
 #print axioms Erdos1084.theorem1_ii_upper
+
+#print axioms Erdos1084.exists_disjoint_coordinate_blocks
+#print axioms Erdos1084.signsWithNegatives
+#print axioms Erdos1084.hammingDist_signsWithNegatives_of_disjoint
+#print axioms Erdos1084.crossPolytope_union_tally
+#print axioms Erdos1084.contactNum_le_f
+#print axioms Erdos1084.exists_exceptional_configuration
+#print axioms Erdos1084.theorem1_iii_exceptional
