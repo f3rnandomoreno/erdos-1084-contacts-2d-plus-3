@@ -2,6 +2,8 @@ module
 
 public import Erdos1084.Recurrence
 public import Erdos1084.GraphBlocks
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
 
 @[expose] public section
 
@@ -174,6 +176,114 @@ theorem IsBlock.cyclomaticNumber_delete [Finite V] {B : G.Subgraph} (hB : IsBloc
   have hD : (B.deleteVerts {s.val}).Connected := hB.connected_after_delete s.property hne
   rw [← cyclomaticNumber_sub_one hD, ← cyclomaticNumber_sub_one hB.1.1] at hd
   linarith
+
+private theorem cycle_copy_is_iso {K : SimpleGraph V} [Finite V] {n : ℕ}
+    (hK : K.Connected) (f : Copy (cycleGraph (n + 3)) K)
+    (hdeg : ∀ x, (K.neighborSet x).ncard ≤ 2) :
+    Nonempty (cycleGraph (n + 3) ≃g K) := by
+  have hlift (i : Fin (n + 3)) {x : V} (hx : K.Adj (f i) x) :
+      ∃ j, (cycleGraph (n + 3)).Adj i j ∧ f j = x := by
+    let g := f.mapNeighborSet i
+    have hcycle : ((cycleGraph (n + 3)).neighborSet i).ncard = 2 := by
+      rw [ncard_neighborSet, cycleGraph_degree_three_le]
+    have hcard := Nat.card_le_card_of_injective g g.injective
+    change ((cycleGraph (n + 3)).neighborSet i).ncard ≤ (K.neighborSet (f i)).ncard at hcard
+    have hg : Function.Bijective g := (Nat.bijective_iff_injective_and_card g).mpr
+      ⟨g.injective, by
+        change ((cycleGraph (n + 3)).neighborSet i).ncard = (K.neighborSet (f i)).ncard
+        have := hdeg (f i)
+        omega⟩
+    obtain ⟨j, hj⟩ := hg.surjective ⟨x, hx⟩
+    exact ⟨j.val, j.property, congrArg Subtype.val hj⟩
+  have hwalk {x y : V} (p : K.Walk x y) : x ∈ Set.range f → y ∈ Set.range f := by
+    induction p with
+    | nil => exact id
+    | cons h _ ih =>
+      rintro ⟨i, rfl⟩
+      obtain ⟨j, _, hj⟩ := hlift i h
+      exact ih ⟨j, hj⟩
+  have hsurj : Function.Surjective f := fun x =>
+    (hK.preconnected (f 0) x).elim fun p => hwalk p ⟨0, rfl⟩
+  refine ⟨⟨Equiv.ofBijective f ⟨f.injective, hsurj⟩, ?_⟩⟩
+  intro i j
+  change K.Adj (f i) (f j) ↔ (cycleGraph (n + 3)).Adj i j
+  refine ⟨fun h => ?_, fun h => f.toHom.map_adj h⟩
+  obtain ⟨k, hk, hkj⟩ := hlift i h
+  exact f.injective hkj ▸ hk
+
+/-- A block of cyclomatic number at most one is an isolated vertex, a single
+edge, or a cycle of length at least three. Maximality forces a singleton
+block's vertex to be isolated in the ambient graph. -/
+theorem IsBlock.singleton_or_edge_or_cycle_of_cyclomaticNumber_le_one [Finite V]
+    {B : G.Subgraph} (hB : IsBlock B) (hβ : cyclomaticNumber B ≤ 1) :
+    (∃ a, B = G.singletonSubgraph a ∧ G.neighborSet a = ∅) ∨
+      (∃ (a b : V) (hab : G.Adj a b), B = G.subgraphOfAdj hab) ∨
+      (∃ n : ℕ, Nonempty (cycleGraph (n + 3) ≃g B.coe)) := by
+  classical
+  let : Nonempty B.verts := hB.1.1.coe.nonempty
+  rcases subsingleton_or_nontrivial B.verts with hsingle | hnontrivial
+  · let : Subsingleton B.verts := hsingle
+    obtain ⟨a, ha⟩ := hB.1.1.nonempty
+    have hv : B.verts = {a} := Set.eq_singleton_iff_unique_mem.mpr
+      ⟨ha, fun x hx => congrArg Subtype.val
+        (Subsingleton.elim (⟨x, hx⟩ : B.verts) ⟨a, ha⟩)⟩
+    have heq := (eq_singletonSubgraph_iff_verts_eq B).mpr hv
+    refine Or.inl ⟨a, heq, Set.eq_empty_iff_forall_notMem.mpr ?_⟩
+    intro b hab
+    obtain ⟨A, hA, hab'⟩ := exists_block_containing_edge (show G.Adj a b from hab)
+    have hle : B ≤ A := heq ▸ (singletonSubgraph_le_iff a A).mpr hab'.fst_mem
+    have hb := hab'.snd_mem
+    rw [← hle.antisymm (hB.2 hA.1 hle), hv] at hb
+    exact (show G.Adj a b from hab).ne.symm hb
+  · let : Nontrivial B.verts := hnontrivial
+    -- The deletion leaves a connected graph with nonnegative cyclomatic number.
+    have hdeg (x : B.verts) : (B.coe.neighborSet x).ncard ≤ cyclomaticNumber B + 1 := by
+      obtain ⟨y, hy⟩ := exists_ne x
+      have hsurvive : (B.verts \ {x.val}).Nonempty :=
+        ⟨y.val, y.property, fun h => hy (Subtype.ext h)⟩
+      have hd := hB.cyclomaticNumber_delete x hsurvive
+      omega
+    have hex := cyclomaticNumber_sub_one hB.1.1
+    unfold blockExcess at hex
+    by_cases hzero : cyclomaticNumber B = 0
+    · -- The degree bound and the degree sum give at most one edge.
+      let : Fintype B.verts := Fintype.ofFinite _
+      let : DecidableRel B.coe.Adj := Classical.decRel _
+      have hsum : 2 * B.edgeSet.ncard ≤ B.verts.ncard := by
+        rw [← card_coe_edges, Set.ncard_eq_toFinset_card', ← SimpleGraph.edgeFinset,
+          ← B.coe.sum_degrees_eq_twice_card_edges, ← Set.fintypeCard_eq_ncard]
+        simpa using (Finset.sum_le_card_nsmul Finset.univ (fun x => B.coe.degree x) 1 fun x _ => by
+          rw [← ncard_neighborSet]
+          simpa [hzero] using hdeg x)
+      obtain ⟨a⟩ := hB.1.1.coe.nonempty
+      obtain ⟨b, hab⟩ := hB.1.1.coe.preconnected.exists_adj_of_nontrivial a
+      have hab' : B.Adj a.val b.val := hab
+      let J := G.subgraphOfAdj hab'.adj_sub
+      have hle : J ≤ B := subgraphOfAdj_le_of_adj B hab'
+      have hv : J.verts = B.verts := Set.eq_of_subset_of_ncard_le hle.1 (by
+        dsimp [J]
+        rw [subgraphOfAdj_verts, Set.ncard_pair (fun h => hab.ne (Subtype.ext h))]
+        omega)
+      have he : J.edgeSet = B.edgeSet := Set.eq_of_subset_of_ncard_le (Subgraph.edgeSet_mono hle)
+        (by
+          simp only [J, edgeSet_subgraphOfAdj, Set.ncard_singleton]
+          omega)
+      have hBJ : B ≤ J := ⟨hv.ge, fun {_ _} hxy =>
+        Subgraph.mem_edgeSet.mp (he.symm ▸ Subgraph.mem_edgeSet.mpr hxy)⟩
+      exact Or.inr (Or.inl ⟨a.val, b.val, hab'.adj_sub, hBJ.antisymm hle⟩)
+    · -- With as many edges as vertices, the graph contains a cycle.
+      have hcard : Nat.card B.verts ≤ B.coe.edgeSet.ncard := by
+        change B.verts.ncard ≤ B.coe.edgeSet.ncard
+        rw [card_coe_edges]
+        omega
+      obtain ⟨a, p, hp⟩ := exists_isCycle_of_card_le hcard
+      let n := p.length - 3
+      have hn : n + 3 = p.length := by have := hp.three_le_length; omega
+      have hcopy : cycleGraph (n + 3) ⊑ B.coe :=
+        (cycleGraph_isContained_iff (by omega)).mpr ⟨a, p, hp, hn.symm⟩
+      obtain ⟨f⟩ := hcopy
+      exact Or.inr (Or.inr ⟨n,
+        cycle_copy_is_iso hB.1.1.coe f fun x => (hdeg x).trans (by omega)⟩)
 
 /-- The ceiling of the average degree is bounded by an attained maximum degree. -/
 theorem exists_max_degree_ge_ceiling (K : SimpleGraph V) [Fintype V] [Nonempty V]

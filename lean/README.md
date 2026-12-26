@@ -198,9 +198,19 @@ The main theorem remains open in Lean.
 
 `Erdos1084/RemovalStep.lean` gives the initial bounds `2d + w − 1` and `2d + 3 − w` from a component of size `2d + 3 − w` with at most `4d + 2` edges. For the step, given a robust configuration with a central block of nonnegative excess, it chooses a maximum-degree vertex in that block. If the restricted configuration has a robust supercritical component, every central block of that component obeys both next bounds. The proof uses Lemma 9 to embed the surviving central block into the connected deletion of the original block. The equality belongs to the integer recurrence defining the bounds and to the degree-based update for the whole deleted block. The surviving central block satisfies upper bounds.
 
-Lean 4.36.0 compiled the three modules and the aggregate import locally using existing artifacts. The CI validator accepted all 167 declarations in the local audit, including all 12 new public theorems and both definitions, with dependencies limited to `propext`, `Classical.choice`, and `Quot.sound`. The audit also covers the private helpers through their callers. The last CI baseline is `5206677` with 153 audited declarations.
+CI verified 167 declarations at `3bd2432`, including the 12 public theorems and two definitions from this stage, with dependencies limited to `propext`, `Classical.choice`, and `Quot.sound`.
 
-The remaining parts of Lemma 11 include iterating this step on actual configurations, handling the stopping cases and the final deletion, and proving the cardinality bound and absence of supercritical components for the resulting deletion set.
+### Low-excess stopping case (Lemma 11)
+
+| Declaration | Scope |
+| --- | --- |
+| `IsBlock.singleton_or_edge_or_cycle_of_cyclomaticNumber_le_one` | A finite block with cyclomatic number at most one is an isolated vertex of the ambient graph, a single edge, or a graph isomorphic to a cycle of length at least three. |
+| `noncontact_central_block_affineRelation_finrank_le_of_excess_nonpos` | A central block of nonpositive excess in a supercritical component bounds the affine relation dimension of the entire configuration by three. Supercriticality rules out the isolated vertex case. |
+| `noncontact_central_block_excess_pos_after_removals` | Starting with `2*d + 3` unit-separated points in dimension at most `d`, a deletion set `I` with `I.card + 2 ≤ d` leaves affine relation dimension at least four. Any central block in a surviving supercritical component therefore has positive excess. |
+
+Lean 4.36.0 checked `BlockExcess.lean`, `RemovalStop.lean`, `RemovalStep.lean`, and the aggregate import locally using existing artifacts. The CI audit validator accepted all 170 declarations locally, including the three above, with dependencies limited to `propext`, `Classical.choice`, and `Quot.sound`. The CI baseline remains `3bd2432` with 167 declarations.
+
+Lemma 11 still requires the iteration on actual configurations, the final deletion in the nonrobust case, and the proof that the resulting deletion set has the required cardinality and leaves no supercritical component. The main theorem remains open in Lean.
 
 ## Attribution and scope
 

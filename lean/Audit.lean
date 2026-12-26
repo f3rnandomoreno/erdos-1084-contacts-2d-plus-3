@@ -192,8 +192,12 @@ import Erdos1084
 #print axioms Erdos1084.IsBlock.connected_after_delete
 #print axioms Erdos1084.blockExcess_delete
 #print axioms Erdos1084.IsBlock.cyclomaticNumber_delete
+#print axioms Erdos1084.IsBlock.singleton_or_edge_or_cycle_of_cyclomaticNumber_le_one
 #print axioms Erdos1084.exists_max_degree_ge_ceiling
 #print axioms Erdos1084.IsBlock.exists_recurrence_delete
 
 #print axioms Erdos1084.blockExcess_initial
 #print axioms Erdos1084.noncontact_central_block_recurrence_step
+
+#print axioms Erdos1084.noncontact_central_block_affineRelation_finrank_le_of_excess_nonpos
+#print axioms Erdos1084.noncontact_central_block_excess_pos_after_removals
