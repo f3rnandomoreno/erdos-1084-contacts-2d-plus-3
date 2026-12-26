@@ -166,3 +166,9 @@ import Erdos1084
 
 #print axioms Erdos1084.IsBlock.exists_separating_cut
 #print axioms Erdos1084.noncontact_central_block_exterior_subcritical
+
+#print axioms Erdos1084.componentDeletionEmbedding_componentMk_eq_iff
+#print axioms Erdos1084.noncontact_component_maxEigenvalue_le_of_embedding
+#print axioms Erdos1084.noncontact_component_subcritical_of_meets_componentDeletion
+#print axioms Erdos1084.NoncontactCentral
+#print axioms Erdos1084.noncontact_central_block_nesting

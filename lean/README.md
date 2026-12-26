@@ -162,7 +162,21 @@ Lean 4.36.0 checked the new module and the aggregate import against installed ar
 
 Lean 4.36.0 checked `BlockUnions.lean`, `NoncontactCentralBlock.lean`, `CentralBlockSeparation.lean`, and the aggregate import locally using existing artifacts. The CI audit validator accepted all 140 declarations locally. Their axiom dependencies were limited to `propext`, `Classical.choice`, and `Quot.sound`.
 
-Part (b), the nesting lemma (Lemma 9), and the main theorem remain open in Lean.
+### Central-block nesting (Lemma 9)
+
+`Erdos1084/CentralBlockNesting.lean` proves Lemma 9 in full. For a robust unit-separated configuration with supercritical component `S_Q`, take a central block `B` and delete a vertex `s` of `B`. If the resulting configuration is robust, each vertex of any central block of its supercritical component projects to a vertex of `B` distinct from `s`.
+
+| Declaration | Scope |
+| --- | --- |
+| `componentDeletionEmbedding_componentMk_eq_iff` | Vertices of the deletion restricted to `S_Q` belong to the same component exactly when their images do in the ambient deletion. |
+| `noncontact_component_maxEigenvalue_le_of_embedding` | Compares maximal eigenvalues along a point-preserving embedding of component supports, including supports with different index types. |
+| `noncontact_component_subcritical_of_meets_componentDeletion` | A connected restriction inside `S_Q` that avoids the deleted vertex and meets a subcritical component of the deletion is itself subcritical. |
+| `NoncontactCentral` | Names the centrality condition used by the existing central-block existence and separation theorems. |
+| `noncontact_central_block_nesting` | Uses the subcritical exterior component from Lemma 8(a). The proof handles both positions of its separating vertex relative to the survivor's central block. |
+
+Lean 4.36.0 checked the new module, the aggregate import, and `Audit.lean` locally using existing artifacts. The CI audit validator accepted all 145 declarations with dependencies limited to `propext`, `Classical.choice`, and `Quot.sound`.
+
+Part (b) of the central-block lemma and the main theorem remain open in Lean.
 
 ## Attribution and scope
 
@@ -173,7 +187,7 @@ The matrix, spectral classification, center and successive-removal ideas are cre
 1. Compile and independently audit the recurrence and integer inequalities, include negative controls.
 2. Prove the general recurrence removal bound (Lemma 10) from the phasewise decreases; prove that the formal recursion agrees with the graph deletion process.
 3. Formalize the squared-distance Gram identity and the rank/nullity argument, component decomposition and critical/super classification. Identify/derive the needed Perron–Frobenius lemmas in Mathlib, including support and positive vector.
-4. Formalize the center lemma and the noncontact edge-count lemma, including its extra integer correction, then the bound on w, central block, nesting and deletion process. Assemble the structural theorem using the certified arithmetic.
+4. Formalize the center lemma and the noncontact edge-count lemma, including its extra integer correction, then the bound on w and the deletion process, using the central-block and nesting results. Assemble the structural theorem using the certified arithmetic.
 5. Formalize cross-polytope contact classification, exceptional dimensions and constructive lower bounds (sign vectors and intermediate value theorem); close equality and structural statements without assumptions beyond the paper. Check correspondence with Formal Conjectures.
 6. Require no unfinished proofs or new axioms; independent Comparator and Palomar preflight on an immutable snapshot. Obtain author confirmation of exact submission, and separate confirmation of permanent registration after editorial review. Only then add solved variants upstream.
 
