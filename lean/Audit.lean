@@ -212,3 +212,9 @@ import Erdos1084
 #print axioms Erdos1084.noncontact_removal_critical_component
 #print axioms Erdos1084.noncontact_critical_sphere_counting_inputs
 #print axioms Erdos1084.noncontact_exists_sphere_with_critical_pairs
+
+#print axioms Erdos1084.critical_pair_distance
+#print axioms Erdos1084.orthonormal_of_critical_pairs_on_sphere
+#print axioms Erdos1084.noncontact_exists_cross_polytope
+#print axioms Erdos1084.noncontactGraph_edgeSet_ncard_finset
+#print axioms Erdos1084.theorem1_i

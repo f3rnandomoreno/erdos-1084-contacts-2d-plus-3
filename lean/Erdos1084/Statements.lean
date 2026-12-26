@@ -43,7 +43,7 @@ def ContainsCrossPolytope (d : ℕ) (s : Finset (Point d)) : Prop :=
     ∀ i, c + (1 / Real.sqrt 2 : ℝ) • v i ∈ s ∧
       c - (1 / Real.sqrt 2 : ℝ) • v i ∈ s
 
-/-- Theorem 1(i), pending geometric formalization. -/
+/-- The finite-set statement of Theorem 1(i). -/
 def structuralGoal : Prop :=
   ∀ (d : ℕ) (s : Finset (Point d)), 10 ≤ d → s.card = 2*d+3 → Separated s →
     noncontactNum s ≤ 4*d+2 → ContainsCrossPolytope d s

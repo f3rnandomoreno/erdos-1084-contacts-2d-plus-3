@@ -53,3 +53,4 @@ public import Erdos1084.RemovalStep
 public import Erdos1084.RemovalStop
 public import Erdos1084.RemovalProcess
 public import Erdos1084.Structural
+public import Erdos1084.CrossPolytope

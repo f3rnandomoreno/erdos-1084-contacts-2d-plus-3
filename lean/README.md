@@ -1,6 +1,6 @@
 # Erdős 1084 formalization — work in progress, not a certified solution
 
-This branch prepares Theorem 1 of the existing manuscript (23 Dec 2026) for eventual independent Lean verification. It is not a Palomar submission yet. The general Erdős problem stays open. The original paper is externally reviewed by Erdős Problem a Day: https://erdosproblemaday.com/submission/y6g8x8. The original proof is not yet a full Lean proof.
+Theorem 1(i) of the manuscript (23 Dec 2026) has been checked locally in Lean. Parts (ii) and (iii) remain open in Lean, and the general Erdős problem stays open. Erdős Problem a Day reviewed the manuscript. [Manuscript review](https://erdosproblemaday.com/submission/y6g8x8)
 
 ## Initial milestone
 
@@ -16,7 +16,7 @@ The first milestone was `lean-formalization` at `3d6e23468c2abdd2a9d641acac4a363
 - `Erdos1084/PerronExistence.lean` exports a nonzero nonnegative eigenvector and the global bound `matrixQuadratic M z ≤ lam * (∑ i, (z i)^2)` for every `z` in `nonnegative_maximal_eigen_rayleigh`. The corollary `positive_maximal_eigen_rayleigh` gives a strictly positive eigenvector with the same bound for connected blocks. Both declarations and the revised proof of `nonnegative_maximal_eigen` passed CI at `f89996bca40b0fefc5ffff8404eb6612722153bb`, then the verified baseline for the strict 31-declaration audit. [CI run 51803642815](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51803642815)
 - `Erdos1084/BlockClassification.lean` connects the global Rayleigh bound to Lemma 2(a). For two nonempty connected blocks indexed separately with unit cross distances, `subcritical_of_contact_blocks` obtains a positive maximal eigenvector of the second block with eigenvalue below one whenever the first has an eigenvalue above one. The proof extends the eigenvectors by zero to the disjoint union. `distanceBilinear_pos_of_subcritical` proves that the quadratic form of `I − N` is strictly positive on nonzero vectors when the global Rayleigh bound is below one.
 - `Erdos1084/BlockAssembly.lean` gives the sigma-indexed component-kernel decomposition, the finrank identity, the affine relation dimension in the absence of a supercritical block, and the bound when one exists. CI and the strict audit of 63 declarations passed at `ee2d99d`.
-- `Erdos1084/Statements.lean`: defines the precise three desired proof obligations, without placeholder theorem proofs. The separation condition is explicit; before submission establish correspondence with the exact current Formal Conjectures definition.
+- `Erdos1084/Statements.lean` defines the three theorem statements with explicit separation. Correspondence with the current Formal Conjectures definition remains to be checked.
 - `Audit.lean`: prints axioms of each proved declaration.
 
 ## Single-block nullity for Lemma 2(b) and (c)
@@ -188,8 +188,6 @@ Lean 4.36.0 checked the new module, the aggregate import, and `Audit.lean` local
 | `noncontact_central_block_edge_nullity_le`, `noncontact_central_block_edge_affineRelation_finrank_le` | One endpoint determines the null vector. Lemma 2(c) gives the affine relation dimension bound of two. |
 | `noncontact_central_block_cycle_nullity_le`, `noncontact_central_block_cycle_affineRelation_finrank_le` | An isomorphism with `cycleGraph (n + 3)` orders the block vertices. Propagation from two consecutive coordinates bounds the nullity by two and Lemma 2(c) bounds the affine relation dimension by three. |
 
-The main theorem remains open in Lean.
-
 ### Initial bounds and one removal step (Lemma 11)
 
 `Erdos1084/Recurrence.lean` adds `recurrence_excess_mono`. For integer excess `c ≥ 0` and size `b ≥ 2`, the update `c − 1 − (2c + b − 1) / b` is monotone in both arguments. The quotient is exactly `⌈2c/b⌉`.
@@ -216,7 +214,7 @@ At `3ac999f`, the audit covered 170 declarations, including the three above, wit
 
 The proof derives `T d w + 2 ≤ d` from the stated bound and positivity of `T d w`. The induction carries the number of deletions already made and the remaining recurrence budget. A robust step deletes a maximum-degree vertex of a central block. Failure of robustness supplies the final single deletion. Flattening the nested deletions recovers a set on the original vertex type, and restriction preserves the absence of supercritical components.
 
-Lean 4.36.0 checked the new module, the aggregate import, and the expanded Lemma 11 statement locally using existing artifacts. The CI workflow's audit validator accepted all 175 entries locally, including all five public declarations from `RemovalProcess.lean`, with dependencies limited to `propext`, `Classical.choice`, and `Quot.sound`. The main theorem remains open in Lean.
+Lean 4.36.0 checked the new module, the aggregate import, and the expanded Lemma 11 statement locally using existing artifacts. The CI workflow's audit validator accepted all 175 entries locally, including all five public declarations from `RemovalProcess.lean`, with dependencies limited to `propext`, `Classical.choice`, and `Quot.sound`.
 
 ### Theorem 1(i) through the critical pairs
 
@@ -229,7 +227,21 @@ Lean 4.36.0 checked the new module, the aggregate import, and the expanded Lemma
 | `noncontact_critical_sphere_counting_inputs` | Uses the weighted center of the surviving critical component for the counting lemma on the original configuration. Every survivor is on that sphere. This gives `i ≤ |I|`, `3 + w ≤ i`, `d + 3 − i ≤ a`, and the integer inequality `G(d,w,i) ≤ t(P)`, including the maximum term. |
 | `noncontact_exists_sphere_with_critical_pairs` | The edge bounds force `w = 0` and `i = 3`. There is a sphere of squared radius `1/2` containing exactly `2d` of the original points, and its induced noncontact graph has exactly `d` components, each critical with two vertices. |
 
-The main theorem remains open in Lean. The next geometric step is to realize the critical pairs as the antipodal vertices of a cross-polytope and connect that geometry to `structuralGoal`.
+CI verified 179 declarations at `98b8031`, including the sphere and critical pairs.
+
+### Theorem 1(i) in its finite-set formulation
+
+`Erdos1084/CrossPolytope.lean` proves `theorem1_i : structuralGoal`. The positive eigenvector equations give distance `√2` in each two-point component. The sphere Gram identity makes the centered points antipodal and uses unit distances across components to give orthogonality. Scaling each chosen centered point by `√2` and indexing the axes by `Fin d` gives the orthonormal family in `ContainsCrossPolytope`.
+
+| Declaration | Scope |
+| --- | --- |
+| `critical_pair_distance` | Forces the off-diagonal matrix entry to be one and the pair distance to be `√2`. |
+| `orthonormal_of_critical_pairs_on_sphere` | Constructs an orthonormal axis for each critical pair and recovers both signed vertices at radius `1/√2`. |
+| `noncontact_exists_cross_polytope` | Produces the center and signed orthonormal family for a finite indexing of points in a real inner-product space. |
+| `noncontactGraph_edgeSet_ncard_finset` | Identifies the graph edge count on the point subtype with the unordered-pair count `noncontactNum`. |
+| `theorem1_i` | Proves the existing `structuralGoal` with its exact hypotheses and conclusion. |
+
+Codex authored the five Lean declarations in this stage. Lean 4.36.0 checked the new module, the aggregate import, and an expanded finite-set application locally using existing dependency artifacts. The CI workflow's audit validator accepted all 184 declarations locally with dependencies limited to `propext`, `Classical.choice`, and `Quot.sound`. Parts (ii) and (iii) remain to be formalized.
 
 ## Attribution and scope
 
@@ -240,8 +252,8 @@ The matrix, spectral classification, center and successive-removal ideas are cre
 1. Compile and independently audit the recurrence and integer inequalities, include negative controls.
 2. Independently review the general recurrence bound (Lemma 10) and the use of the recurrence in Lemma 11 against the manuscript.
 3. Formalize the squared-distance Gram identity and the rank/nullity argument, component decomposition and critical/super classification. Identify/derive the needed Perron–Frobenius lemmas in Mathlib, including support and positive vector.
-4. Assemble the structural theorem using the counting, removal, and arithmetic results.
-5. Formalize cross-polytope contact classification, exceptional dimensions and constructive lower bounds (sign vectors and intermediate value theorem); close equality and structural statements without assumptions beyond the paper. Check correspondence with Formal Conjectures.
+4. The counting, removal, arithmetic, and geometry results now prove the structural theorem.
+5. Formalize cross-polytope contact classification, exceptional dimensions, and constructive lower bounds to prove the equality and lower-bound statements. Check correspondence with Formal Conjectures.
 6. Require no unfinished proofs or new axioms; independent Comparator and Palomar preflight on an immutable snapshot. Obtain author confirmation of exact submission, and separate confirmation of permanent registration after editorial review. Only then add solved variants upstream.
 
 The first progress is AI-assisted; authorship and source/license of the existing paper are preserved. Disclose exact provenance and review status for each new snapshot. We do not represent the previous review as validation of untested new Lean code.
