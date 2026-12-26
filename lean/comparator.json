@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PalomarErdos1084.theorem1_i",
+    "PalomarErdos1084.theorem1_ii",
+    "PalomarErdos1084.theorem1_iii"
+  ],
+  "definition_names": [
+    "PalomarErdos1084.Point",
+    "PalomarErdos1084.Separated",
+    "PalomarErdos1084.contactNum",
+    "PalomarErdos1084.noncontactNum",
+    "PalomarErdos1084.f",
+    "PalomarErdos1084.Exceptional",
+    "PalomarErdos1084.expectedContacts",
+    "PalomarErdos1084.ContainsCrossPolytope"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

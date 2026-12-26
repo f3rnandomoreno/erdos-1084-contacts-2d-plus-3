@@ -1,0 +1,112 @@
+version: v0.4
+project:
+  name: "Contacts among 2d+3 separated points in R^d"
+  description: >-
+    For d >= 10, every unit-separated set of 2d + 3 points in Euclidean d-space
+    with at most 4d + 2 pairs at distance greater than one contains the vertices
+    of a regular cross-polytope of edge length one. For d >= 10, the maximum
+    number of unordered pairs at distance one in such a unit-separated set of
+    size 2d + 3, with no restriction on the number of pairs at greater distance,
+    is 2d^2 + d + 3 if d = 4m(m+1) for a natural number m and 2d^2 + d + 1
+    otherwise. The same counts are lower bounds for d >= 5. This covers the
+    finite-cardinality case n = 2d + 3 of Erdős Problem 1084. The fixed-dimension
+    asymptotic question remains open.
+  authors: ["Fernando Moreno Ruiz"]
+  responsible_maintainers: ["Fernando Moreno Ruiz"]
+  license: MIT
+classification:
+  arxiv: [math.MG, math.CO]
+  msc2020: ["52C10", "05C35"]
+sources:
+  - title: "Contacts among 2d+3 separated points in R^d"
+    authors: ["Fernando Moreno Ruiz"]
+    type: paper
+    id: "https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/blob/a6304c629f2fa88a7f094f50463fd487a35628aa/paper.pdf"
+    location: "Theorem 1(i)–(iii)"
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: "The manuscript and its accompanying programs were produced with Claude in Claude Code."
+  - title: "Erdős Problem 1084"
+    type: other
+    id: "https://www.erdosproblems.com/1084"
+    relationship: background
+    note: "The three compared claims concern one cardinality in each dimension."
+  - title: "Contacts among 2d+1 and 2d+2 separated points in R^d"
+    type: other
+    id: "https://github.com/backlands420/erdos-1084-near-cross-polytope"
+    relationship: background
+    note: >-
+      The manuscript credits backlands420 for the preceding n = 2d + 2 result and
+      the matrix, spectral, center, and successive-removal methods used in its proof.
+related_formalizations:
+  - id: "https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/tree/a6304c629f2fa88a7f094f50463fd487a35628aa/lean"
+    relationship: builds-on
+    note: "Audited snapshot in this repository. Solution imports the audited development and uses its three theorems with definitionally equal interfaces."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/ErdosProblems/1084.lean"
+    relationship: other
+    note: >-
+      FormalConjecturesAlignment.lean checks the extremal function at this revision using
+      its Euclidean notation, Metric.IsSeparated', and unitDistNum. The upstream file
+      supplies the definition of f. The three claims come from the manuscript.
+status:
+  scope: >-
+    The three parts of manuscript Theorem 1 at n = 2d + 3. Dimensions 5 through 9
+    have a lower bound only in this selection. The general asymptotic question remains
+    open. The three Challenge theorem placeholders are intentional. The official Palomar
+    Comparator and independent-kernel checks remain pending.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: "Produced the mathematical manuscript, its proofs and programs, and the separately disclosed AI referee reports."
+    - method: agent
+      models: ["GPT-6.2 Sol High", "Codex"]
+      tool_setup: "Drafted, corrected, integrated, and machine-checked Lean proofs by stage. The pinned Lean README records the stage-specific contributions and CI runs."
+    - method: agent
+      models: ["Codex (GPT-6)"]
+      tool_setup: "Prepared the independent Challenge, Solution wrappers, source-alignment check, metadata, and preflight workflow."
+  notes: "Fernando Moreno Ruiz is the named author and responsible maintainer. Human verification of the mathematics and human peer review are unclaimed."
+review:
+  status: "original manuscript AI-reviewed; audited Lean snapshot checked by GitHub Actions"
+  reviewers: ["Erdős Problem a Day (AI manuscript referee)"]
+  notes: >-
+    Review y6g8x8 concerns the original manuscript only.
+    https://erdosproblemaday.com/submission/y6g8x8
+    GitHub Actions run 51907899376 verified all three results and audited 233 declarations
+    at a6304c629f2fa88a7f094f50463fd487a35628aa with only standard axioms.
+    https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51907899376
+    Local Lean checks covered the candidate modules and axiom dependencies using
+    existing build artifacts. Human peer review remains pending.
+fidelity:
+  divergences: >-
+    The public theorem signatures expand structuralGoal, equalityGoal, and lowerGoal.
+    The geometric and arithmetic definitions are explicit in Challenge. The proofs reuse
+    the audited development. The Lean bridge uses edist = ENNReal.ofReal dist at the
+    threshold one and proves equality with the unit-distance filter and supremum at the
+    pinned Formal Conjectures revision.
+alignment:
+  namespace: PalomarErdos1084
+  statements:
+    - source: "Theorem 1(i)"
+      lean: PalomarErdos1084.theorem1_i
+      module: Solution
+      status: "audited proof reused; Comparator pending"
+      note: "All four hypotheses are explicit. The conclusion uses the signed orthonormal vertices at radius 1/sqrt(2)."
+    - source: "Theorem 1(ii)"
+      lean: PalomarErdos1084.theorem1_ii
+      module: Solution
+      status: "audited proof reused; Comparator pending"
+      note: "Exact equality for d >= 10, with both branches encoded by expectedContacts."
+    - source: "Theorem 1(iii)"
+      lean: PalomarErdos1084.theorem1_iii
+      module: Solution
+      status: "audited proof reused; Comparator pending"
+      note: "Both branches are lower bounds for d >= 5."
+acknowledgements: >-
+  Lean and Mathlib contributors, Formal Conjectures authors for the Apache-2.0
+  definitions, backlands420 for the predecessor methods credited in the manuscript,
+  and Erdős Problem a Day for the manuscript review.

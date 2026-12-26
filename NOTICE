@@ -1,0 +1,17 @@
+Text (paper.tex, paper.pdf, README.md): Creative Commons Attribution 4.0 International (CC BY 4.0),
+https://creativecommons.org/licenses/by/4.0/
+
+Code (all source files and scripts): copyright (c) 2026 Fernando Moreno Ruiz
+for the repository's original code, under the MIT license in LICENSE. The
+reused upstream material retains its existing Apache-2.0 terms below.
+
+The contact count in lean/Erdos1084/Statements.lean and its copies in
+lean/Challenge.lean and lean/Solution.lean adapt Formal Conjectures' unitDistNum,
+copyright 2025 The Formal Conjectures Authors, licensed under Apache-2.0.
+
+The Formal Conjectures excerpts in lean/FormalConjecturesAlignment.lean retain
+their Apache-2.0 license. Euclidean.lean, Metric.lean and 1084.lean are copyright
+2025 The Formal Conjectures Authors. MetricSeparated.lean is copyright 2026
+The Formal Conjectures Authors. The Apache license text is in
+lean/LICENSE-APACHE-2.0. Source revisions and locations are in
+lean/README-PALOMAR.md.

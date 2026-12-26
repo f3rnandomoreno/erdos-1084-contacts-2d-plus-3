@@ -1,7 +1,7 @@
 name = "Erdos1084"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["Erdos1084"]
+defaultTargets = ["Erdos1084", "Challenge", "Solution", "FormalConjecturesAlignment"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -15,3 +15,12 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "Erdos1084"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "FormalConjecturesAlignment"

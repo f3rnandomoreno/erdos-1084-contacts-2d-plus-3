@@ -307,4 +307,4 @@ The matrix, spectral classification, center and successive-removal ideas are cre
 
 ## Review status
 
-The completed Lean snapshot has local checks. External CI, independent review of the completed Lean snapshot, and correspondence with the current Formal Conjectures statement remain pending. The formalization is AI-assisted. The manuscript's authorship and license are preserved.
+GitHub Actions verified the completed Lean snapshot and audited 233 declarations at `a6304c629f2fa88a7f094f50463fd487a35628aa`, using only `propext`, `Classical.choice`, and `Quot.sound`. The Erdős Problem a Day AI review covers the original manuscript. The local Palomar draft includes a Lean-checked comparison with the pinned Formal Conjectures definitions. The official Palomar mechanical run and human peer review remain pending. [CI run 51907899376](https://github.com/f3rnandomoreno/erdos-1084-contacts-2d-plus-3/actions/runs/51907899376) · [Local Palomar candidate](README-PALOMAR.md)
