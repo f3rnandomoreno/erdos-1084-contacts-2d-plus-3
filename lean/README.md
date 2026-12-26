@@ -152,7 +152,17 @@ Lean 4.36.0 checked the new module and the aggregate import using installed arti
 
 Lean 4.36.0 checked the new module and the aggregate import against installed artifacts. The CI audit validator accepted all 137 declarations locally with standard axioms only.
 
-Parts (a) and (b) of the central-block lemma and the nesting lemma remain open in Lean.
+### Central-block lemma, part (a)
+
+| Declaration | Scope |
+| --- | --- |
+| `IsBlock.cycle_support_subset` | If a cycle meets a maximal block at two distinct vertices, every vertex of the cycle belongs to the block. |
+| `IsBlock.exists_separating_cut` | In a finite connected graph, any vertex outside a maximal block is separated from that block by deleting a cut vertex of the block. The component containing the exterior vertex is disjoint from the block, which has a surviving vertex. |
+| `noncontact_central_block_exterior_subcritical` | For a unit-separated configuration, assumes that the surviving block vertices lie in a supercritical component of the ambient deletion at each cut vertex of the block. With that hypothesis, the separating component in the deletion restricted to `S_Q` has maximal eigenvalue strictly less than one. `exists_noncontact_central_block` supplies the centrality hypothesis in the robust case. |
+
+Lean 4.36.0 checked `BlockUnions.lean`, `NoncontactCentralBlock.lean`, `CentralBlockSeparation.lean`, and the aggregate import locally using existing artifacts. The CI audit validator accepted all 140 declarations locally. Their axiom dependencies were limited to `propext`, `Classical.choice`, and `Quot.sound`.
+
+Part (b), the nesting lemma (Lemma 9), and the main theorem remain open in Lean.
 
 ## Attribution and scope
 

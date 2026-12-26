@@ -113,7 +113,10 @@ theorem IsBlock.cycle_support_subset {B : G.Subgraph} (hB : IsBlock B)
   have hdelete (v : V) (_ : v ∈ C.verts) : (C.induce (C.verts \ {v})).Preconnected := by
     have heq : C.induce (C.verts \ {v}) =
         (⊤ : G.Subgraph).induce {x | x ∈ p.support ∧ x ≠ v} := by
-      ext <;> (simp [C]; tauto)
+      ext
+      · simp [C]
+      · simp [C]
+        tauto
     rw [heq]
     exact preconnected_induce_iff.mp (cycle_support_delete_preconnected hp v)
   have hle : B ⊔ C ≤ B :=
