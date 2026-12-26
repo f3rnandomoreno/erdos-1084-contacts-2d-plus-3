@@ -48,3 +48,5 @@ public import Erdos1084.NoncontactCentralBlock
 public import Erdos1084.CentralBlockSeparation
 public import Erdos1084.CentralBlockNesting
 public import Erdos1084.CentralBlockNullity
+public import Erdos1084.BlockExcess
+public import Erdos1084.RemovalStep

@@ -190,6 +190,18 @@ Lean 4.36.0 checked the new module, the aggregate import, and `Audit.lean` local
 
 The main theorem remains open in Lean.
 
+### Initial bounds and one removal step (Lemma 11)
+
+`Erdos1084/Recurrence.lean` adds `recurrence_excess_mono`. For integer excess `c ≥ 0` and size `b ≥ 2`, the update `c − 1 − (2c + b − 1) / b` is monotone in both arguments. The quotient is exactly `⌈2c/b⌉`.
+
+`Erdos1084/BlockExcess.lean` defines `blockExcess B = |E(B)| − |V(B)|` and the natural-valued `cyclomaticNumber B`. On a connected finite subgraph, `blockExcess B = β(B) − 1` as integers. Both quantities are monotone under connected subgraph inclusion. An injective graph homomorphism between connected subgraphs also gives excess and size bounds. Deleting a vertex `s` with a surviving block vertex preserves connectedness, and the exact excess update is `blockExcess B − deg_B(s) + 1`. An attained maximum degree is at least the ceiling of the average degree. Thus a maximum-degree deletion under the current bounds `C, N` gives the next bounds `C − 1 − (2C + N − 1) / N` and `N − 1` for every connected subgraph of the remaining block.
+
+`Erdos1084/RemovalStep.lean` gives the initial bounds `2d + w − 1` and `2d + 3 − w` from a component of size `2d + 3 − w` with at most `4d + 2` edges. For the step, given a robust configuration with a central block of nonnegative excess, it chooses a maximum-degree vertex in that block. If the restricted configuration has a robust supercritical component, every central block of that component obeys both next bounds. The proof uses Lemma 9 to embed the surviving central block into the connected deletion of the original block. The equality belongs to the integer recurrence defining the bounds and to the degree-based update for the whole deleted block. The surviving central block satisfies upper bounds.
+
+Lean 4.36.0 compiled the three modules and the aggregate import locally using existing artifacts. The CI validator accepted all 167 declarations in the local audit, including all 12 new public theorems and both definitions, with dependencies limited to `propext`, `Classical.choice`, and `Quot.sound`. The audit also covers the private helpers through their callers. The last CI baseline is `5206677` with 153 audited declarations.
+
+The remaining parts of Lemma 11 include iterating this step on actual configurations, handling the stopping cases and the final deletion, and proving the cardinality bound and absence of supercritical components for the resulting deletion set.
+
 ## Attribution and scope
 
 The matrix, spectral classification, center and successive-removal ideas are credited in the manuscript to [backlands420](https://github.com/backlands420/erdos-1084-near-cross-polytope). The new contributions are the lower-bound construction for 2d+3, stronger counting Lemma 6(v), and central-block nesting (Lemma 9). Formalizing the predecessor lemmas is necessary groundwork, not a new independent discovery. The exact d=15 construction (33 points, 466 contacts, 62 noncontacts) is a later regression checkpoint, not a general proof.

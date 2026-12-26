@@ -25,6 +25,22 @@ private lemma quotient_two (c b : ℤ) (hb : 0 < b) (h : b < 2*c) :
   apply (Int.le_ediv_iff_mul_le hb).2
   omega
 
+/-- The excess update in the removal recurrence is monotone in both bounds. -/
+theorem recurrence_excess_mono {c b C B : ℤ} (hc : 0 ≤ c) (hb : 2 ≤ b)
+    (hcC : c ≤ C) (hbB : b ≤ B) :
+    c - 1 - (2*c+b-1)/b ≤ C - 1 - (2*C+B-1)/B := by
+  have ceil_le {x k q : ℤ} (hk : 0 < k) :
+      (x+k-1)/k ≤ q ↔ x ≤ q*k := by
+    rw [Int.ediv_le_iff_le_mul hk]
+    omega
+  let q := (2*c+b-1)/b
+  have hq : 2*c ≤ q*b := (ceil_le (by omega : 0 < b)).1 le_rfl
+  have hqnonneg : 0 ≤ q := Int.ediv_nonneg (by omega) (by omega)
+  have hgrow : 0 ≤ (C-c)*(b-2) := mul_nonneg (by omega) (by omega)
+  have hwide : 0 ≤ (q+(C-c))*(B-b) := mul_nonneg (by omega) (by omega)
+  have hnew : (2*C+B-1)/B ≤ q+(C-c) := (ceil_le (by omega)).2 (by nlinarith)
+  omega
+
 /-- The two simultaneous bounds on the exact recurrence, without any phase-crossing assumption. -/
 theorem steps_potential (fuel : ℕ) (c b : ℤ) (hc₁ : -1 ≤ c) (hb : 1 ≤ b)
     (hc₂ : c ≤ 2*b-2) (hf : c ≤ (fuel : ℤ)) :

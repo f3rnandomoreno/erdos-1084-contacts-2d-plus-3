@@ -6,6 +6,7 @@ import Erdos1084
 #print axioms Erdos1084.steps_potential
 #print axioms Erdos1084.T_general
 #print axioms Erdos1084.T_large
+#print axioms Erdos1084.recurrence_excess_mono
 
 #print axioms Erdos1084.distanceKernel_eq
 #print axioms Erdos1084.distanceKernel_row
@@ -181,3 +182,18 @@ import Erdos1084
 #print axioms Erdos1084.noncontact_central_block_edge_affineRelation_finrank_le
 #print axioms Erdos1084.noncontact_central_block_cycle_nullity_le
 #print axioms Erdos1084.noncontact_central_block_cycle_affineRelation_finrank_le
+
+#print axioms Erdos1084.blockExcess
+#print axioms Erdos1084.cyclomaticNumber
+#print axioms Erdos1084.cyclomaticNumber_sub_one
+#print axioms Erdos1084.blockExcess_mono
+#print axioms Erdos1084.cyclomaticNumber_mono
+#print axioms Erdos1084.blockExcess_le_of_embedding
+#print axioms Erdos1084.IsBlock.connected_after_delete
+#print axioms Erdos1084.blockExcess_delete
+#print axioms Erdos1084.IsBlock.cyclomaticNumber_delete
+#print axioms Erdos1084.exists_max_degree_ge_ceiling
+#print axioms Erdos1084.IsBlock.exists_recurrence_delete
+
+#print axioms Erdos1084.blockExcess_initial
+#print axioms Erdos1084.noncontact_central_block_recurrence_step
