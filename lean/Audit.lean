@@ -153,3 +153,7 @@ import Erdos1084
 #print axioms Erdos1084.exists_central_block_of_isAcyclic
 #print axioms Erdos1084.NoncontactRobust
 #print axioms Erdos1084.noncontact_robust_survivors
+
+#print axioms Erdos1084.connected_no_cut_sup
+#print axioms Erdos1084.IsBlock.inter_verts_subsingleton
+#print axioms Erdos1084.graphBlockCutIncidence_isAcyclic

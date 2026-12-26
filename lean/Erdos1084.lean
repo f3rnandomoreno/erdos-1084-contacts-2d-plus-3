@@ -43,3 +43,4 @@ public import Erdos1084.WCircumcenter
 public import Erdos1084.WComponents
 public import Erdos1084.GraphBlocks
 public import Erdos1084.CentralBlock
+public import Erdos1084.BlockUnions

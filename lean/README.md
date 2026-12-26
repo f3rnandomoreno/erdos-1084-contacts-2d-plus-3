@@ -127,7 +127,19 @@ Lean 4.36.0 checked `WComponents.lean` against the existing Mathlib artifacts. B
 
 Lean 4.36.0 checked both modules and the aggregate import locally using existing build artifacts. All 130 declarations in `Audit.lean`, including eight from this stage, passed the standard-axiom check.
 
-To apply the conditional graph theorem to `H[S_Q]`, it remains to prove acyclicity of its block-cut incidence graph and to identify the survivor from the deletion in `H[Q]` with a component of the deletion in `H[S_Q]`. Parts (a) and (b) of the lemma and nesting also remain open in Lean.
+### Acyclicity for maximal blocks
+
+`Erdos1084/BlockUnions.lean` proves acyclicity for the actual maximal blocks of any simple graph.
+
+| Declaration | Scope |
+| --- | --- |
+| `connected_no_cut_sup` | Two connected subgraphs without cut vertices have a connected union without cut vertices if they share two distinct vertices. At least one shared vertex survives each deletion. |
+| `IsBlock.inter_verts_subsingleton` | Distinct maximal blocks share at most one vertex by maximality applied to their union. |
+| `graphBlockCutIncidence_isAcyclic` | A hypothetical incidence cycle gives a connected union of its blocks. Removing the label of a deleted cut vertex from the cycle leaves a path through the remaining labels. This path connects the surviving parts of the blocks. Maximality then forces two distinct blocks on the cycle to coincide. |
+
+Lean 4.36.0 checked the new module and the aggregate import using installed artifacts. The local CI audit check accepted all 133 declarations and found only standard axioms.
+
+The acyclicity theorem supplies the hypothesis of `exists_central_block_of_isAcyclic`. The application to `H[S_Q]` still requires identifying the survivor from the deletion in `H[Q]` with a component of the deletion in `H[S_Q]`. Parts (a) and (b) of the lemma and nesting also remain open in Lean.
 
 ## Attribution and scope
 
