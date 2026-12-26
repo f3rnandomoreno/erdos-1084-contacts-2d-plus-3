@@ -208,9 +208,15 @@ CI verified 167 declarations at `3bd2432`, including the 12 public theorems and 
 | `noncontact_central_block_affineRelation_finrank_le_of_excess_nonpos` | A central block of nonpositive excess in a supercritical component bounds the affine relation dimension of the entire configuration by three. Supercriticality rules out the isolated vertex case. |
 | `noncontact_central_block_excess_pos_after_removals` | Starting with `2*d + 3` unit-separated points in dimension at most `d`, a deletion set `I` with `I.card + 2 ≤ d` leaves affine relation dimension at least four. Any central block in a surviving supercritical component therefore has positive excess. |
 
-Lean 4.36.0 checked `BlockExcess.lean`, `RemovalStop.lean`, `RemovalStep.lean`, and the aggregate import locally using existing artifacts. The CI audit validator accepted all 170 declarations locally, including the three above, with dependencies limited to `propext`, `Classical.choice`, and `Quot.sound`. The CI baseline remains `3bd2432` with 167 declarations.
+At `3ac999f`, the audit covered 170 declarations, including the three above, with dependencies limited to `propext`, `Classical.choice`, and `Quot.sound`.
 
-Lemma 11 still requires the iteration on actual configurations, the final deletion in the nonrobust case, and the proof that the resulting deletion set has the required cardinality and leaves no supercritical component. The main theorem remains open in Lean.
+### Removal process (Lemma 11)
+
+`Erdos1084/RemovalProcess.lean` proves Lemma 11 as `noncontact_removal_process`. For `2d + 3` unit-separated points in ambient dimension `d` with at most `4d + 2` noncontact edges, take any original supercritical component `S` and let `w` count the vertices outside it. Under `T d w ≤ d − 2`, there is a deletion set contained in `S` with at most `T d w + 1` points. Every component on its complement has maximal eigenvalue at most one.
+
+The proof derives `T d w + 2 ≤ d` from the stated bound and positivity of `T d w`. The induction carries the number of deletions already made and the remaining recurrence budget. A robust step deletes a maximum-degree vertex of a central block. Failure of robustness supplies the final single deletion. Flattening the nested deletions recovers a set on the original vertex type, and restriction preserves the absence of supercritical components.
+
+Lean 4.36.0 checked the new module, the aggregate import, and the expanded Lemma 11 statement locally using existing artifacts. The CI workflow's audit validator accepted all 175 entries locally, including all five public declarations from `RemovalProcess.lean`, with dependencies limited to `propext`, `Classical.choice`, and `Quot.sound`. The main theorem remains open in Lean.
 
 ## Attribution and scope
 
@@ -219,9 +225,9 @@ The matrix, spectral classification, center and successive-removal ideas are cre
 ## Roadmap
 
 1. Compile and independently audit the recurrence and integer inequalities, include negative controls.
-2. Prove the general recurrence removal bound (Lemma 10) from the phasewise decreases; prove that the formal recursion agrees with the graph deletion process.
+2. Independently review the general recurrence bound (Lemma 10) and the use of the recurrence in Lemma 11 against the manuscript.
 3. Formalize the squared-distance Gram identity and the rank/nullity argument, component decomposition and critical/super classification. Identify/derive the needed Perron–Frobenius lemmas in Mathlib, including support and positive vector.
-4. Formalize the center lemma and the noncontact edge-count lemma, including its extra integer correction, then the bound on w and the deletion process, using the central-block and nesting results. Assemble the structural theorem using the certified arithmetic.
+4. Assemble the structural theorem using the counting, removal, and arithmetic results.
 5. Formalize cross-polytope contact classification, exceptional dimensions and constructive lower bounds (sign vectors and intermediate value theorem); close equality and structural statements without assumptions beyond the paper. Check correspondence with Formal Conjectures.
 6. Require no unfinished proofs or new axioms; independent Comparator and Palomar preflight on an immutable snapshot. Obtain author confirmation of exact submission, and separate confirmation of permanent registration after editorial review. Only then add solved variants upstream.
 

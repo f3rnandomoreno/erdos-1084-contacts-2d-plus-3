@@ -201,3 +201,9 @@ import Erdos1084
 
 #print axioms Erdos1084.noncontact_central_block_affineRelation_finrank_le_of_excess_nonpos
 #print axioms Erdos1084.noncontact_central_block_excess_pos_after_removals
+
+#print axioms Erdos1084.noncontact_no_supercritical_of_embedding
+#print axioms Erdos1084.NoncontactNoSupercriticalAfter
+#print axioms Erdos1084.noncontact_flatten_deletions
+#print axioms Erdos1084.noncontact_nonrobust_stops
+#print axioms Erdos1084.noncontact_removal_process
