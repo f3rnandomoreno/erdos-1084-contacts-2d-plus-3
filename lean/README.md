@@ -1,6 +1,6 @@
 # Erdős 1084 formalization — work in progress, not a certified solution
 
-Theorem 1(i) of the manuscript (23 Dec 2026) has been checked locally in Lean. Parts (ii) and (iii) remain open in Lean, and the general Erdős problem stays open. Erdős Problem a Day reviewed the manuscript. [Manuscript review](https://erdosproblemaday.com/submission/y6g8x8)
+Theorem 1(i) and the upper bound in Theorem 1(ii) of the manuscript (23 Dec 2026) have been checked locally in Lean. The lower bound, which would complete parts (ii) and (iii), remains open in Lean. The general Erdős problem stays open. Erdős Problem a Day reviewed the manuscript. [Manuscript review](https://erdosproblemaday.com/submission/y6g8x8)
 
 ## Initial milestone
 
@@ -264,7 +264,25 @@ Codex authored the five Lean declarations in this stage. Lean 4.36.0 checked the
 
 The existing draft is from GPT-6.2 Sol High, with proof fixes and integration by Codex. The CI baseline at `6ab054f` covers 184 declarations. Lean 4.36.0 checked the new module, the aggregate import, and examples linking part (i) to the contact classification and checking dimensions 24 and 15. The workflow's validator accepted all 206 audit entries locally, including all 22 new public declarations, with dependencies limited to `propext`, `Classical.choice`, and `Quot.sound`.
 
-Parts (ii) and (iii) remain open in Lean. The upper bound still needs the contact tally for a cross-polytope with three extra points and its assembly with part (i). The lower bound still needs the exceptional construction with disjoint sign supports and the nonexceptional construction using continuity.
+### Upper bound in Theorem 1(ii)
+
+`Erdos1084/UpperBound.lean` proves `f d (2 * d + 3) ≤ expectedContacts d` for `d ≥ 10`, using the definitions in `Statements.lean`.
+
+| Declaration | Scope |
+| --- | --- |
+| `contactNum_add_noncontactNum` | Partitions the distinct unordered pairs of a separated set into contacts and noncontacts. |
+| `contactNum_union` | Splits the contact count for a disjoint union into the two internal counts and the sum of mixed contacts. |
+| `crossPolytope_contactNum` | Counts the `d` antipodal noncontacts and obtains exactly `2 * d * (d - 1)` contacts among the signed vertices. |
+| `contactNum_le_expectedContacts_of_vertices_subset` | Gives the tally for any separated set of size `2 * d + 3` containing the signed vertices in positive dimension. Each extra point makes at most `d` vertex contacts. In a nonexceptional dimension, if `k` of the three extra points each make `d` contacts, at least `3 - k` vertex contacts and `k.choose 2` extra-point contacts are missing from the exceptional bound. |
+| `contactNum_le_expectedContacts` | Uses the unordered-pair partition to invoke `theorem1_i` when the contact count exceeds the target. |
+| `theorem1_ii_upper` | Passes the finite-set bound through the supremum defining `f`. |
+
+Sol High authored this stage. Lean 4.36.0 checked the upper-bound module, the aggregate import, and all 212 audit entries locally using the existing artifacts from the 206-declaration CI baseline at `d437308`. The axiom audit allows `propext`, `Classical.choice`, and `Quot.sound`.
+
+The remaining lower bound for `d ≥ 5` requires two constructions from Section 3:
+
+- In exceptional dimensions `d = 4m(m+1)`, take three full-contact sign points with disjoint sets of `m²` minus signs. Each pair has Hamming distance `2m²` and makes contact.
+- In nonexceptional dimensions, use continuity to construct a point with `d - 1` vertex contacts that touches two full-contact sign points. Those sign points use disjoint sets of `⌊h*⌋` minus signs away from the first coordinate and are at distance greater than one from each other.
 
 ## Attribution and scope
 
@@ -276,7 +294,7 @@ The matrix, spectral classification, center and successive-removal ideas are cre
 2. Independently review the general recurrence bound (Lemma 10) and the use of the recurrence in Lemma 11 against the manuscript.
 3. Formalize the squared-distance Gram identity and the rank/nullity argument, component decomposition and critical/super classification. Identify/derive the needed Perron–Frobenius lemmas in Mathlib, including support and positive vector.
 4. The counting, removal, arithmetic, and geometry results now prove the structural theorem.
-5. Use the cross-polytope contact classification and exceptional-dimension criterion to formalize the remaining contact tally and both lower-bound constructions. Assemble parts (ii) and (iii) and check correspondence with Formal Conjectures.
+5. Formalize both lower-bound constructions, combine them with the upper bound to finish part (ii), and check correspondence with Formal Conjectures.
 6. Require no unfinished proofs or new axioms; independent Comparator and Palomar preflight on an immutable snapshot. Obtain author confirmation of exact submission, and separate confirmation of permanent registration after editorial review. Only then add solved variants upstream.
 
 The first progress is AI-assisted; authorship and source/license of the existing paper are preserved. Disclose exact provenance and review status for each new snapshot. We do not represent the previous review as validation of untested new Lean code.

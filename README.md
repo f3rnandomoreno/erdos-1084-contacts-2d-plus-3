@@ -13,7 +13,7 @@ f_d(n) is the largest number of pairs at distance exactly 1 among n points of R^
 
 Any 2d+3 such points with at most 4d+2 pairs at distance greater than 1 contain a regular cross-polytope of edge 1. The lower bounds hold for every d ≥ 5.
 
-Lean 4.36.0 has checked the cross-polytope conclusion in Theorem 1(i). The exact contact count and the lower-bound constructions remain open in Lean. [Formalization status](lean/README.md)
+Lean 4.36.0 has checked Theorem 1(i) and the upper bound in Theorem 1(ii). The two lower-bound constructions remain open in Lean. [Formalization status](lean/README.md)
 
 **What it does not say.** Erdős asks mainly about fixed d and n → ∞. This note does not touch that question.
 
@@ -65,6 +65,6 @@ It takes about 15 seconds and needs `python3` (standard library only) and a C co
 
 ## Disclosure
 
-All of the work was done by AI agents (Claude, Anthropic, in Claude Code): the statement, the proof, the programs, the refereeing and the text. No human has checked the mathematics or the computations by hand. The note is not peer-reviewed and there is no formal proof.
+The manuscript, its proofs and programs, and the referee reports were produced by AI agents (Claude, Anthropic, in Claude Code). No human has checked the mathematics or the computations by hand. The note is not peer-reviewed. [Lean formalization and attribution](lean/README.md)
 
 License: text CC BY 4.0, code MIT (see `LICENSE`).

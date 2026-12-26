@@ -241,3 +241,10 @@ import Erdos1084
 #print axioms Erdos1084.contactThreshold_eq_natCast_iff
 #print axioms Erdos1084.contactThreshold_integral_iff_exceptional
 #print axioms Erdos1084.exceptional_of_full_crossPolytope_contacts
+
+#print axioms Erdos1084.contactNum_add_noncontactNum
+#print axioms Erdos1084.contactNum_union
+#print axioms Erdos1084.crossPolytope_contactNum
+#print axioms Erdos1084.contactNum_le_expectedContacts_of_vertices_subset
+#print axioms Erdos1084.contactNum_le_expectedContacts
+#print axioms Erdos1084.theorem1_ii_upper
