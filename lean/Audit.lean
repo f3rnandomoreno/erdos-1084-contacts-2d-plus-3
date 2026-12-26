@@ -207,3 +207,8 @@ import Erdos1084
 #print axioms Erdos1084.noncontact_flatten_deletions
 #print axioms Erdos1084.noncontact_nonrobust_stops
 #print axioms Erdos1084.noncontact_removal_process
+
+#print axioms Erdos1084.T_le_sub_two_of_ten_le
+#print axioms Erdos1084.noncontact_removal_critical_component
+#print axioms Erdos1084.noncontact_critical_sphere_counting_inputs
+#print axioms Erdos1084.noncontact_exists_sphere_with_critical_pairs

@@ -218,6 +218,19 @@ The proof derives `T d w + 2 ≤ d` from the stated bound and positivity of `T d
 
 Lean 4.36.0 checked the new module, the aggregate import, and the expanded Lemma 11 statement locally using existing artifacts. The CI workflow's audit validator accepted all 175 entries locally, including all five public declarations from `RemovalProcess.lean`, with dependencies limited to `propext`, `Classical.choice`, and `Quot.sound`. The main theorem remains open in Lean.
 
+### Theorem 1(i) through the critical pairs
+
+`Erdos1084/Structural.lean` applies Lemma 11 and the original-configuration counting lemma for `d ≥ 10`, `2d + 3` unit-separated points, and at most `4d + 2` noncontacts. Here `w` counts the points outside the original supercritical component, `i` counts the points off the critical sphere, and `a` counts the sphere's critical components.
+
+| Declaration | Scope |
+| --- | --- |
+| `T_le_sub_two_of_ten_le` | Combines the finite recurrence certificate for dimensions 10 through 21 with the general bound from dimension 22 to give `T d w ≤ d − 2` under `3w ≤ 2d`. |
+| `noncontact_removal_critical_component` | Applies the bound on `w` and Lemma 11. The deletion set `I` lies in the original supercritical component. The remainder has at least `d + 4` points and no supercritical component. It has a critical component whose vertices all lie in the original supercritical component. |
+| `noncontact_critical_sphere_counting_inputs` | Uses the weighted center of the surviving critical component for the counting lemma on the original configuration. Every survivor is on that sphere. This gives `i ≤ |I|`, `3 + w ≤ i`, `d + 3 − i ≤ a`, and the integer inequality `G(d,w,i) ≤ t(P)`, including the maximum term. |
+| `noncontact_exists_sphere_with_critical_pairs` | The edge bounds force `w = 0` and `i = 3`. There is a sphere of squared radius `1/2` containing exactly `2d` of the original points, and its induced noncontact graph has exactly `d` components, each critical with two vertices. |
+
+The main theorem remains open in Lean. The next geometric step is to realize the critical pairs as the antipodal vertices of a cross-polytope and connect that geometry to `structuralGoal`.
+
 ## Attribution and scope
 
 The matrix, spectral classification, center and successive-removal ideas are credited in the manuscript to [backlands420](https://github.com/backlands420/erdos-1084-near-cross-polytope). The new contributions are the lower-bound construction for 2d+3, stronger counting Lemma 6(v), and central-block nesting (Lemma 9). Formalizing the predecessor lemmas is necessary groundwork, not a new independent discovery. The exact d=15 construction (33 points, 466 contacts, 62 noncontacts) is a later regression checkpoint, not a general proof.
